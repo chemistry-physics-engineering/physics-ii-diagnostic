@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physics II Diagnostic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one centred lab-notebook column on faint graph paper; one card per screen. */
+:root {
+  --bg: #eef2f6; --grid: #dfe6ee; --card: #ffffff; --ink: #15202b; --muted: #586776; --line: #d3dbe4;
+  --accent: #1b5ea6; --accent-ink: #ffffff; --accent-soft: #e2ecf7; --field: #ffffff;
+  --good: #11672c; --good-bg: #e1f1e5; --warn: #8f4a00; --warn-bg: #fbeedb; --bad: #b4231f; --bad-bg: #fae3e2;
+  --grey-bg: #e9edf2;
+  --f-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, Menlo, monospace;
+  --f-math: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111821; --grid: #18212c; --card: #19222d; --ink: #e8edf2; --muted: #9eabb8; --line: #2e3a47;
+    --accent: #6fa9e8; --accent-ink: #0d1520; --accent-soft: #1d2f45; --field: #111821;
+    --good: #82d39a; --good-bg: #183324; --warn: #f0b46e; --warn-bg: #3a2b17; --bad: #ff9590; --bad-bg: #3d1f1f;
+    --grey-bg: #222c38; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111821; --grid: #18212c; --card: #19222d; --ink: #e8edf2; --muted: #9eabb8; --line: #2e3a47;
+  --accent: #6fa9e8; --accent-ink: #0d1520; --accent-soft: #1d2f45; --field: #111821;
+  --good: #82d39a; --good-bg: #183324; --warn: #f0b46e; --warn-bg: #3a2b17; --bad: #ff9590; --bad-bg: #3d1f1f;
+  --grey-bg: #222c38; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--f-body); line-height: 1.55;
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+#app { max-width: 800px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 26px clamp(18px, 4vw, 32px); margin-bottom: 18px; min-width: 0; }
+h1, h2 { font-family: var(--f-display); text-wrap: balance; letter-spacing: -.01em; }
+h1 { font-size: 1.75rem; font-weight: 800; margin: 0 0 6px; }
+h2 { font-size: 1.12rem; font-weight: 700; margin: 26px 0 8px; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 14px; }
+ul.rules, ol.rules { padding-left: 1.2em; margin: 8px 0; display: grid; gap: 6px; }
+label { display: block; font-weight: 600; margin: 14px 0 4px; }
+input[type=text] { width: 100%; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: var(--ink); }
+input:focus, button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.answer-row { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 8px; background: var(--field); overflow: hidden; }
+.answer-row:focus-within { outline: 3px solid var(--accent); outline-offset: 1px; }
+.answer-row input { border: none; border-radius: 0; font-family: var(--f-mono); font-size: 1.15rem; padding: 12px 14px; min-width: 0; flex: 1; }
+.answer-row input:focus { outline: none; }
+.unit { display: flex; align-items: center; padding: 0 14px; font-family: var(--f-mono); font-size: 1rem; color: var(--muted); background: var(--grey-bg); border-left: 1px solid var(--line); white-space: nowrap; }
+.unit.lead-in { border-left: none; border-right: 1px solid var(--line); font-family: var(--f-math); font-size: 1.15rem; color: var(--ink); }
+button, a.btn { font: inherit; cursor: pointer; border-radius: 8px; padding: 10px 18px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; display: inline-block; }
+button.primary, a.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+button.quiet { color: var(--muted); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.spread { justify-content: space-between; }
+.qhead { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; color: var(--muted); font-size: .92rem; margin-bottom: 12px; flex-wrap: wrap; }
+.qhead .where { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; }
+.timer { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-weight: 600; }
+.timer.low { color: var(--warn); }
+.prompt { font-size: 1.2rem; margin: 4px 0 18px; }
+.prompt p { margin: 0 0 .6em; }
+.hint { color: var(--muted); font-size: .92rem; margin: 8px 0; }
+.opts { display: grid; gap: 8px; margin: 6px 0 12px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 12px 14px; width: 100%; }
+.opt .key { font-family: var(--f-mono); font-weight: 600; color: var(--accent); min-width: 1.2em; }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.preview { min-height: 2.6em; margin: 10px 0 6px; padding: 8px 12px; border-radius: 8px; background: var(--grey-bg); display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.preview .lead { color: var(--muted); font-size: .9rem; }
+.preview .val { font-family: var(--f-mono); }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
+.keys button { padding: 5px 12px; min-width: 2.6em; font-family: var(--f-math); font-size: 1.05rem; }
+.keys button.op { font-family: var(--f-mono); font-size: .9rem; color: var(--muted); }
+.math { font-family: var(--f-math); font-size: 1.2rem; line-height: 1.2; }
+.math i { font-style: italic; }
+.math.units i { font-style: normal; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; }
+.frac > span { padding: 0 3px; }
+.frac > span:first-child { border-bottom: 1.5px solid currentColor; }
+.rad { white-space: nowrap; }
+.rad > span { display: inline-block; border-top: 1.5px solid currentColor; padding: .12em 2px 0; margin-left: 1px; line-height: 1.25; }
+.math sup { line-height: 0; }
+.mj { display: inline-flex; align-items: center; font-size: 1.2rem; }
+.mj mjx-container { margin: 0 !important; }
+.vecprev { display: inline-flex; align-items: center; gap: 2px; font-family: var(--f-math); font-size: 1.2rem; }
+.math sup { font-size: .7em; }
+.mj-inline mjx-container { margin: 0 .1em !important; }
+math-field.mf { flex: 1; min-width: 0; display: block; font-size: 1.3rem; padding: 8px 12px; border: none; background: transparent; color: var(--ink);
+  --caret-color: var(--accent); --selection-background-color: var(--accent-soft); --primary-color: var(--accent); --smart-fence-color: var(--muted); }
+math-field.mf:focus-within { outline: none; background: var(--accent-soft); }
+math-field.mf::part(menu-toggle) { display: none; }
+.prompt .mj-inline svg { vertical-align: middle; }
+.msg { min-height: 1.4em; margin: 6px 0 10px; }
+.msg.warn { color: var(--warn); }
+.msg.err { color: var(--bad); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+td.num, .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: .84rem; font-weight: 700; white-space: nowrap; }
+.chip.l4, .chip.l3, .chip.right { background: var(--good-bg); color: var(--good); }
+.chip.l2, .chip.tag { background: var(--accent-soft); color: var(--accent); }
+.chip.l1, .chip.skipped { background: var(--warn-bg); color: var(--warn); }
+.chip.l0, .chip.wrong { background: var(--bad-bg); color: var(--bad); }
+.chip.nt { background: var(--grey-bg); color: var(--muted); }
+.ladder { font-family: var(--f-mono); white-space: nowrap; letter-spacing: .1em; }
+.band { display: grid; gap: 4px; padding: 16px 18px; border-radius: 10px; background: var(--accent-soft); margin: 12px 0; }
+.band .name { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; color: var(--accent); }
+.meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 6px; }
+.meter span { height: 8px; border-radius: 4px; background: var(--line); }
+.meter span.on { background: var(--accent); }
+.meter-labels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; font-size: .74rem; color: var(--muted); }
+.small { font-size: .88rem; color: var(--muted); }
+.demo td:first-child { font-family: var(--f-mono); white-space: nowrap; }
+.findings { display: grid; gap: 10px; padding: 0; margin: 8px 0; list-style: none; }
+.findings li { padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--grey-bg); border-radius: 0 8px 8px 0; }
+.findings li b { display: block; }
+textarea.copybox.sealed { -webkit-user-select: none; user-select: none; pointer-events: none; -webkit-tap-highlight-color: transparent; caret-color: transparent; resize: none; }
+textarea.copybox { width: 100%; height: 8em; font-family: var(--f-mono); font-size: .8rem; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.addr { font-family: var(--f-mono); user-select: all; }
+@media (prefers-reduced-motion: no-preference) { .card { animation: rise .18s ease-out; } @keyframes rise { from { transform: translateY(4px); } to { transform: none; } } }
+</style>
+</head>
+<body>
+
+<script>window.MathJax = { startup: { typeset: false }, svg: { fontCache: 'local' } };</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathlive@0.101.0/dist/mathlive.min.js"></script>
+
+<div id="app"></div>
+
+<script id="diag-core">
+/* Physics II diagnostic (electricity, magnetism and optics): bank, graders and adaptive engine (pure, no DOM). */
+var PhysDiag = (function () {
+  'use strict';
+
+  var CHAPTERS = [
+    [21, 'Electric Charge and Electric Field'], [22, 'Gauss\'s Law'], [23, 'Electric Potential'], [24, 'Capacitance and Dielectrics'],
+    [25, 'Current, Resistance and EMF'], [26, 'Direct-Current Circuits'], [27, 'Magnetic Field and Magnetic Forces'], [28, 'Sources of Magnetic Field'],
+    [29, 'Electromagnetic Induction'], [30, 'Inductance'], [31, 'Alternating Current'], [32, 'Electromagnetic Waves'],
+    [33, 'The Nature and Propagation of Light'], [34, 'Geometric Optics']
+  ];
+  var SETTINGS = { title: 'Physics II Diagnostic', seconds_per_item: 180, max_items: 75, tolerance: 0.01,
+                   sym_every: 3, theory_every: 2, email_to: 'textbookbreakdown@gmail.com', subject_tag: '[PHYS2-DIAG]', skool_dm_url: 'https://www.skool.com/chat' };
+
+  function mc(ch, rung, v, q, right, wrong) { return { ch: ch, rung: rung, v: v, type: 'mc', q: q, opts: [right].concat(wrong) }; }
+  function num(ch, rung, v, q, ans, unit) { return { ch: ch, rung: rung, v: v, type: 'num', q: q, ans: ans, unit: unit || '' }; }
+  function sym(ch, rung, q, lhs, vars, key, ranges) { return { ch: ch, rung: rung, v: 'S', type: 'sym', q: q, lhs: lhs, vars: vars, key: key, ranges: ranges || {} }; }
+  // A units answer: the student types units (kg m/s^2, J, N/m^2 ...); graded by dimensions, so any equivalent form counts.
+  var UNIT_VARS = ['kg', 'm', 's', 'A', 'K', 'N', 'J', 'W', 'Pa', 'C', 'V', 'Hz'];
+  function unit(ch, rung, q, lhs, key) { return { ch: ch, rung: rung, v: 'U', type: 'unit', q: q, lhs: lhs, vars: UNIT_VARS, keys: ['kg', 'm', 's', 'N', 'J'], key: key, ranges: {} }; }
+
+  // Constants (the same values are quoted in the question text, so a calculator answer lands inside the 1% tolerance).
+  var K = 8.99e9, EPS = 8.85e-12, MU = 4 * Math.PI * 1e-7, QE = 1.60e-19, ME = 9.11e-31, MP = 1.67e-27, C0 = 3.00e8, D = Math.PI / 180;
+  var tK = ' Use $k = 8.99 \\times 10^{9}\\ \\mathrm{N\\cdot m^2/C^2}$.';
+  var tE0 = ' Use $\\varepsilon_0 = 8.85 \\times 10^{-12}\\ \\mathrm{C^2/(N\\cdot m^2)}$.';
+  var tMu = ' Use $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\mathrm{T\\cdot m/A}$.';
+  var tQ = ' Use $e = 1.60 \\times 10^{-19}\\ \\mathrm{C}$';
+  var tC = ' Use $c = 3.00 \\times 10^{8}\\ \\mathrm{m/s}$.';
+  var big = ' (You can type an answer like 2.5e-6.)';
+  function lens(f, d) { return 1 / (1 / f - 1 / d); }
+
+  var ITEMS = [
+    // ==== 21 Electric Charge and Electric Field
+    mc(21, 1, 'A', 'Two identical small metal spheres carry $+6\\ \\mathrm{nC}$ and $-2\\ \\mathrm{nC}$. They are touched together and then put back at their original separation. Compared with before, the force between them is:',
+      'Repulsive and one third as large', ['Attractive and one third as large', 'Repulsive and three times as large', 'Attractive and the same size', 'Zero, because the spheres are now neutral']),
+    mc(21, 1, 'B', 'An electron is released from rest in a uniform electric field that points east. Ignoring gravity, the electron:',
+      'Speeds up toward the west with constant acceleration', ['Speeds up toward the east with constant acceleration', 'Moves west at constant velocity', 'Moves east at constant velocity', 'Stays at rest, because a uniform field exerts no net force']),
+    num(21, 2, 'A', 'Point charges of $+3.5\\ \\mu\\mathrm{C}$ and $-4.2\\ \\mu\\mathrm{C}$ are $0.18\\ \\mathrm{m}$ apart. What is the size of the force between them?' + tK, K * 3.5e-6 * 4.2e-6 / (0.18 * 0.18), 'N'),
+    num(21, 2, 'B', 'What is the size of the electric field $0.25\\ \\mathrm{m}$ from a point charge of $7.4\\ \\mathrm{nC}$?' + tK, K * 7.4e-9 / (0.25 * 0.25), 'N/C'),
+    sym(21, 2, 'Solve $E = \\dfrac{kq}{r^2}$ for $r$.', 'r', ['k', 'q', 'E'], 'sqrt(k*q/E)'),
+    num(21, 3, 'A', 'A $+2.0\\ \\mu\\mathrm{C}$ charge sits at $x = 0$ and a $+5.0\\ \\mu\\mathrm{C}$ charge sits at $x = 0.40\\ \\mathrm{m}$. What is the size of the net electric field at $x = 0.10\\ \\mathrm{m}$?' + tK + big, K * 2e-6 / 0.01 - K * 5e-6 / 0.09, 'N/C'),
+    num(21, 3, 'B', 'An electron is in a uniform electric field of $1.5 \\times 10^{4}\\ \\mathrm{N/C}$. What is the size of its acceleration?' + tQ + ' and $m_e = 9.11 \\times 10^{-31}\\ \\mathrm{kg}$.' + big, QE * 1.5e4 / ME, 'm/s²'),
+    mc(21, 3, 'T', 'An electric dipole is held at an angle in a uniform electric field and then released. Right after release:',
+      'The net force on it is zero, and the torque turns it toward lining up with the field', ['The net force and the net torque are both zero', 'The net force points along the field, and there is no torque', 'The net force points against the field, and the torque turns it to line up opposite the field', 'The net force is not zero, and the torque turns it perpendicular to the field']),
+    sym(21, 3, 'A small sphere of mass $m$ and charge $q$ hangs from a light thread in a uniform horizontal electric field. The thread settles at angle $\\theta$ from the vertical. Use $g$. What is the size of the field?', 'E', ['m', 'g', 'theta', 'q'], 'm*g*tan(theta)/q'),
+    num(21, 4, 'A', 'A $+4.0\\ \\mu\\mathrm{C}$ charge is at the origin and a $-4.0\\ \\mu\\mathrm{C}$ charge is at $(0.30\\ \\mathrm{m},\\ 0)$. What is the size of the net electric field at the point $(0.15\\ \\mathrm{m},\\ 0.20\\ \\mathrm{m})$?' + tK + big, 2 * 0.6 * K * 4e-6 / 0.0625, 'N/C'),
+    num(21, 4, 'B', 'An electron moving at $2.0 \\times 10^{6}\\ \\mathrm{m/s}$ enters a uniform $500\\ \\mathrm{N/C}$ field that points in the same direction as its velocity. How far does it travel before it stops?' + tQ + ' and $m_e = 9.11 \\times 10^{-31}\\ \\mathrm{kg}$.', 100 * (2e6 * 2e6) / (2 * QE * 500 / ME), 'cm'),
+    sym(21, 4, 'A thin ring of radius $a$ carries charge $Q$ spread evenly around it. Use $k$. What is the size of the electric field on its axis, a distance $x$ from its centre?', 'E', ['k', 'Q', 'x', 'a'], 'k*Q*x/(x^2+a^2)^(3/2)'),
+
+    // ==== 22 Gauss's Law
+    mc(22, 1, 'A', 'A closed surface encloses charges of $+3\\ \\mathrm{nC}$ and $-3\\ \\mathrm{nC}$. A $+5\\ \\mathrm{nC}$ charge sits just outside it. The net electric flux through the surface is:',
+      'Zero', ['$5\\ \\mathrm{nC}/\\varepsilon_0$', '$6\\ \\mathrm{nC}/\\varepsilon_0$', '$11\\ \\mathrm{nC}/\\varepsilon_0$', 'Impossible to find without knowing the shape of the surface']),
+    mc(22, 1, 'B', 'A solid metal sphere is given a net charge and comes to equilibrium. Where is the charge, and what is the field inside the metal?',
+      'All on the outer surface, and the field inside the metal is zero', ['Spread evenly through the volume, and the field inside grows with distance from the centre', 'On the outer surface, and the field inside equals the field just outside', 'At the centre, and the field inside is $kq/r^2$', 'Half on the surface and half inside, and the field inside is half the outside value']),
+    num(22, 2, 'A', 'A closed surface encloses a net charge of $8.0\\ \\mathrm{nC}$. What is the net electric flux through it?' + tE0, 8e-9 / EPS, 'N·m²/C'),
+    num(22, 2, 'B', 'A flat square $0.12\\ \\mathrm{m}$ on a side is in a uniform field of $650\\ \\mathrm{N/C}$. The field makes a $35^\\circ$ angle with the normal to the square. What is the flux through the square?', 650 * 0.0144 * Math.cos(35 * D), 'N·m²/C'),
+    sym(22, 2, 'The field of a large flat sheet of charge is $E = \\dfrac{\\sigma}{2\\varepsilon_0}$. Solve for $\\sigma$.', '\\sigma', ['eps0', 'E'], '2*eps0*E'),
+    num(22, 3, 'A', 'A long straight line carries $3.6\\ \\mathrm{nC}$ per metre. What is the electric field $0.15\\ \\mathrm{m}$ from it?' + tE0, 3.6e-9 / (2 * Math.PI * EPS * 0.15), 'N/C'),
+    num(22, 3, 'B', 'A solid insulating sphere of radius $0.20\\ \\mathrm{m}$ has $5.0\\ \\mathrm{nC}$ spread evenly through its volume. What is the field $0.10\\ \\mathrm{m}$ from its centre?' + tK, K * 5e-9 * 0.10 / (0.2 * 0.2 * 0.2), 'N/C'),
+    mc(22, 3, 'T', 'A point charge sits at the centre of a closed cube. It is moved off-centre, closer to one face, but stays inside. What happens?',
+      'The total flux is unchanged, and the flux through the nearest face increases', ['The total flux and the flux through each face are unchanged', 'The total flux increases, and so does the flux through the nearest face', 'The total flux decreases, and the flux through the nearest face is unchanged', 'The total flux is unchanged, and each face still has one sixth of it']),
+    sym(22, 3, 'A long straight line carries charge $\\lambda$ per metre. Use $\\varepsilon_0$ and $\\pi$. What is the electric field a distance $r$ from it?', 'E', ['lambda', 'eps0', 'r'], 'lambda/(2*pi*eps0*r)'),
+    num(22, 4, 'A', 'Two large parallel sheets carry $+6.0\\ \\mathrm{nC/m^2}$ and $+2.0\\ \\mathrm{nC/m^2}$. What is the size of the electric field in the region between them?' + tE0, (6e-9 - 2e-9) / (2 * EPS), 'N/C'),
+    num(22, 4, 'B', 'A metal spherical shell (inner radius $0.10\\ \\mathrm{m}$, outer radius $0.15\\ \\mathrm{m}$) has a net charge of $-3.0\\ \\mathrm{nC}$. A $+5.0\\ \\mathrm{nC}$ point charge sits at its centre. What is the field $0.25\\ \\mathrm{m}$ from the centre?' + tK, K * 2e-9 / (0.25 * 0.25), 'N/C'),
+    sym(22, 4, 'A solid sphere of radius $R$ has total charge $Q$ spread evenly through its volume. Use $k$. What is the field at a distance $r$ from the centre, inside the sphere?', 'E', ['k', 'Q', 'r', 'R'], 'k*Q*r/R^3'),
+
+    // ==== 23 Electric Potential
+    mc(23, 1, 'A', 'A positive charge is carried along an equipotential surface from one point to another. How much work does the electric field do?',
+      'None', ['$qV$, where $V$ is the potential of the surface', 'Positive work, because field lines cross the surface', 'Negative work, because the charge moves against the field', 'It depends on the length of the path']),
+    mc(23, 1, 'B', 'An electron moves, under electric forces only, from a point at $100\\ \\mathrm{V}$ to a point at $200\\ \\mathrm{V}$. Its kinetic energy:',
+      'Increases by 100 eV', ['Decreases by 100 eV', 'Increases by 200 eV', 'Stays the same', 'Decreases by 300 eV']),
+    num(23, 2, 'A', 'What is the electric potential $0.30\\ \\mathrm{m}$ from a point charge of $-6.0\\ \\mathrm{nC}$? Include the sign.' + tK, K * -6e-9 / 0.3, 'V'),
+    num(23, 2, 'B', 'A proton is accelerated from rest through $2.5\\ \\mathrm{kV}$. How much kinetic energy does it gain?' + tQ + '.' + big, QE * 2500, 'J'),
+    sym(23, 2, 'Solve $U = \\dfrac{k q_1 q_2}{r}$ for $r$.', 'r', ['k', 'q1', 'q2', 'U'], 'k*q1*q2/U'),
+    num(23, 3, 'A', 'A proton starts at rest at the positive plate of a parallel-plate capacitor and moves to the negative plate. The potential difference is $120\\ \\mathrm{V}$. How fast is it moving when it arrives?' + tQ + ' and $m_p = 1.67 \\times 10^{-27}\\ \\mathrm{kg}$.' + big, Math.sqrt(2 * QE * 120 / MP), 'm/s'),
+    num(23, 3, 'B', 'A $+3.0\\ \\mathrm{nC}$ charge is at the origin and a $-2.0\\ \\mathrm{nC}$ charge is at $(0.40\\ \\mathrm{m},\\ 0)$. What is the potential at $(0.40\\ \\mathrm{m},\\ 0.30\\ \\mathrm{m})$? Include the sign.' + tK, K * (3e-9 / 0.5 - 2e-9 / 0.3), 'V'),
+    mc(23, 3, 'T', 'At a certain point the electric potential is zero. What can you conclude about the electric field there?',
+      'Nothing: the field there can be zero or not zero', ['The field must be zero', 'The field must not be zero', 'The field must point toward higher potential', 'The field must be infinite']),
+    sym(23, 3, 'A thin ring of radius $a$ carries charge $Q$. Use $k$. What is the electric potential on its axis, a distance $x$ from its centre?', 'V', ['k', 'Q', 'x', 'a'], 'k*Q/sqrt(x^2+a^2)'),
+    num(23, 4, 'A', 'How much work is needed to bring three $+2.0\\ \\mu\\mathrm{C}$ charges in from very far apart and place them at the corners of an equilateral triangle with sides of $0.15\\ \\mathrm{m}$?' + tK, 3 * K * 2e-6 * 2e-6 / 0.15, 'J'),
+    num(23, 4, 'B', 'An alpha particle (charge $2e$, mass $6.64 \\times 10^{-27}\\ \\mathrm{kg}$) moving at $1.5 \\times 10^{7}\\ \\mathrm{m/s}$ heads straight at a gold nucleus (charge $79e$), which stays at rest. How close does it get?' + tK + tQ + '.' + big, K * (2 * QE) * (79 * QE) / (0.5 * 6.64e-27 * 1.5e7 * 1.5e7), 'm'),
+    sym(23, 4, 'A small metal sphere of radius $a$ carries charge $Q$ and sits at the centre of a thin metal shell of radius $b$. Use $k$. What is the potential difference between the sphere and the shell?', 'V', ['k', 'Q', 'a', 'b'], 'k*Q*(1/a-1/b)', { a: [0.5, 1], b: [1.5, 3] }),
+
+    // ==== 24 Capacitance and Dielectrics
+    mc(24, 1, 'A', 'A parallel-plate capacitor stays connected to a battery while its plate separation is doubled. What happens?',
+      'The charge on the plates halves', ['The charge on the plates doubles', 'The voltage across it halves', 'The stored energy doubles', 'The capacitance doubles']),
+    mc(24, 1, 'B', 'A capacitor is charged, disconnected from the battery, and then a dielectric slab with constant $K$ is slid in to fill it. What happens?',
+      'The voltage and the stored energy both drop by a factor of $K$', ['The charge rises by a factor of $K$ and the voltage stays the same', 'The voltage and the stored energy both rise by a factor of $K$', 'The voltage drops by a factor of $K$ and the stored energy rises by a factor of $K$', 'Nothing changes, because the battery is disconnected']),
+    num(24, 2, 'A', 'A parallel-plate capacitor has plates of area $0.025\\ \\mathrm{m^2}$ separated by $1.2\\ \\mathrm{mm}$ of air. What is its capacitance?' + tE0, EPS * 0.025 / 0.0012 * 1e12, 'pF'),
+    num(24, 2, 'B', 'How much energy is stored in a $4.7\\ \\mu\\mathrm{F}$ capacitor charged to $12\\ \\mathrm{V}$?', 0.5 * 4.7e-6 * 144 * 1e6, 'µJ'),
+    sym(24, 2, 'Solve $U = \\frac{1}{2}CV^2$ for $V$.', 'V', ['U', 'C'], 'sqrt(2*U/C)'),
+    num(24, 3, 'A', 'A $2.2\\ \\mu\\mathrm{F}$ and a $4.7\\ \\mu\\mathrm{F}$ capacitor are in series. That pair is connected in parallel with a $3.3\\ \\mu\\mathrm{F}$ capacitor. What is the equivalent capacitance?', 2.2 * 4.7 / (2.2 + 4.7) + 3.3, 'µF'),
+    num(24, 3, 'B', 'A $2.2\\ \\mu\\mathrm{F}$ and a $4.7\\ \\mu\\mathrm{F}$ capacitor are in series across a $9.0\\ \\mathrm{V}$ battery. How much charge is on each capacitor?', 2.2 * 4.7 / (2.2 + 4.7) * 9, 'µC'),
+    mc(24, 3, 'T', 'Capacitors $C$ and $2C$ are connected in series to a battery. Which statement is true?',
+      'They carry the same charge, and $C$ stores twice as much energy as $2C$', ['They have the same voltage, and $2C$ stores twice as much energy as $C$', '$2C$ carries twice the charge, and both store the same energy', 'They carry the same charge, and $2C$ stores twice as much energy as $C$', '$C$ carries twice the charge, and both have the same voltage']),
+    sym(24, 3, 'A capacitor $C_1$ is charged to voltage $V_0$, disconnected, and then connected across an uncharged capacitor $C_2$. What is the final voltage?', 'V', ['C1', 'C2', 'V0'], 'C1*V0/(C1+C2)'),
+    num(24, 4, 'A', 'A $3.0\\ \\mu\\mathrm{F}$ capacitor charged to $12\\ \\mathrm{V}$ is disconnected and connected across an uncharged $5.0\\ \\mu\\mathrm{F}$ capacitor. How much stored energy is lost?', (0.5 * 3e-6 * 144 - 0.5 * 8e-6 * Math.pow(36 / 8, 2)) * 1e6, 'µJ'),
+    num(24, 4, 'B', 'A parallel-plate capacitor has plates of area $0.040\\ \\mathrm{m^2}$, $2.0\\ \\mathrm{mm}$ apart. A slab with dielectric constant $3.5$ and thickness $1.0\\ \\mathrm{mm}$ covers the whole area, and the other $1.0\\ \\mathrm{mm}$ is air. What is the capacitance?' + tE0, EPS * 0.04 / (0.001 + 0.001 / 3.5) * 1e12, 'pF'),
+    sym(24, 4, 'A capacitor $C_1$ is charged to voltage $V_0$, disconnected, and then connected across an uncharged capacitor $C_2$. How much stored energy is lost?', 'U', ['C1', 'C2', 'V0'], 'C1*C2*V0^2/(2*(C1+C2))'),
+
+    // ==== 25 Current, Resistance and EMF
+    mc(25, 1, 'A', 'A metal wire is stretched evenly to twice its length. Its volume stays the same. Its resistance becomes:',
+      '4 times as large', ['2 times as large', 'The same', 'Half as large', '8 times as large']),
+    mc(25, 1, 'B', 'A battery with internal resistance is connected to a variable resistor. The resistance is turned down. What happens?',
+      'The current increases and the terminal voltage decreases', ['The current increases and the terminal voltage increases', 'The current decreases and the terminal voltage increases', 'Nothing changes, because the emf is fixed', 'The current increases and the terminal voltage stays equal to the emf']),
+    num(25, 2, 'A', 'A copper wire is $25\\ \\mathrm{m}$ long with a diameter of $1.0\\ \\mathrm{mm}$. The resistivity of copper is $1.72 \\times 10^{-8}\\ \\Omega\\cdot\\mathrm{m}$. What is its resistance?', 1.72e-8 * 25 / (Math.PI * 0.0005 * 0.0005), 'Ω'),
+    num(25, 2, 'B', 'A current of $3.5\\ \\mathrm{A}$ flows for $2.0$ minutes. How many electrons pass a point in the wire?' + tQ + '.' + big, 3.5 * 120 / QE, 'electrons'),
+    sym(25, 2, 'Solve $R = \\dfrac{\\rho L}{A}$ for $\\rho$.', '\\rho', ['R', 'A', 'L'], 'R*A/L'),
+    num(25, 3, 'A', 'A battery with an emf of $12.0\\ \\mathrm{V}$ and internal resistance $1.8\\ \\Omega$ is connected to a $5.6\\ \\Omega$ resistor. What is the terminal voltage?', 12 * 5.6 / (5.6 + 1.8), 'V'),
+    num(25, 3, 'B', 'A copper wire with a cross-section of $5.26 \\times 10^{-6}\\ \\mathrm{m^2}$ carries $4.0\\ \\mathrm{A}$. Copper has $8.5 \\times 10^{28}$ free electrons per cubic metre. What is the drift speed?' + tQ + '.', 1000 * 4 / (8.5e28 * QE * 5.26e-6), 'mm/s'),
+    mc(25, 3, 'T', 'The voltage across a light bulb\'s tungsten filament is raised. As the filament heats up, its resistance:',
+      'Increases, because the hotter metal has a higher resistivity', ['Stays constant, because the filament obeys Ohm\'s law', 'Decreases, because more electrons are freed to carry current', 'Increases, because the filament gets longer', 'Decreases, because the drift speed rises']),
+    sym(25, 3, 'A resistor has resistance $R_0$ at temperature $T_0$, and $R = R_0[1 + \\alpha(T - T_0)]$. At what temperature is its resistance $R$?', 'T', ['R', 'R0', 'alpha', 'T0'], 'T0+(R/R0-1)/alpha'),
+    num(25, 4, 'A', 'A tungsten filament has a resistance of $35\\ \\Omega$ at $20\\,^\\circ\\mathrm{C}$ and $120\\ \\Omega$ when it is hot. Use $\\alpha = 4.5 \\times 10^{-3}\\ \\mathrm{K^{-1}}$ and assume $R$ changes linearly with temperature. How hot is the filament?', 20 + (120 / 35 - 1) / 4.5e-3, '°C'),
+    num(25, 4, 'B', 'A battery\'s terminal voltage is $11.6\\ \\mathrm{V}$ when it delivers $2.0\\ \\mathrm{A}$, and $10.4\\ \\mathrm{V}$ when it delivers $5.0\\ \\mathrm{A}$. What is its emf?', 11.6 + 2 * (11.6 - 10.4) / 3, 'V'),
+    sym(25, 4, 'A battery\'s terminal voltage is $V_1$ when it delivers current $I_1$, and $V_2$ when it delivers $I_2$. What is its emf?', 'E', ['V1', 'I1', 'V2', 'I2'], '(V1*I2-V2*I1)/(I2-I1)', { I1: [0.5, 1], I2: [2, 3] }),
+
+    // ==== 26 Direct-Current Circuits
+    mc(26, 1, 'A', 'Three identical bulbs are connected to a battery: bulb A in series with a parallel pair, B and C. Bulb B is unscrewed. What happens?',
+      'A gets dimmer and C gets brighter', ['A gets brighter and C gets dimmer', 'A and C both get brighter', 'A and C both get dimmer', 'A stays the same and C gets brighter']),
+    mc(26, 1, 'B', 'An uncharged capacitor is in series with a resistor and a battery. Right after the switch is closed, the capacitor:',
+      'Acts like a plain wire, with no voltage across it', ['Acts like a break in the circuit, so no current flows', 'Has the full battery voltage across it', 'Holds half of its final charge', 'Lets a current start at zero and rise to a maximum']),
+    num(26, 2, 'A', 'Resistors of $220\\ \\Omega$, $330\\ \\Omega$ and $470\\ \\Omega$ are connected in parallel. What is the equivalent resistance?', 1 / (1 / 220 + 1 / 330 + 1 / 470), 'Ω'),
+    num(26, 2, 'B', 'What is the time constant of a circuit with a $47\\ \\mathrm{k\\Omega}$ resistor and a $22\\ \\mu\\mathrm{F}$ capacitor?', 47e3 * 22e-6, 's'),
+    sym(26, 2, 'Solve $\\tau = RC$ for $C$.', 'C', ['tau', 'R'], 'tau/R'),
+    num(26, 3, 'A', 'Three branches connect the same two nodes. Branch 1 has a $12.0\\ \\mathrm{V}$ battery in series with $4.0\\ \\Omega$. Branch 2 has a $6.0\\ \\mathrm{V}$ battery in series with $2.0\\ \\Omega$. Branch 3 has only a $3.0\\ \\Omega$ resistor. Both batteries have their positive terminals on the same node. What current flows through the $3.0\\ \\Omega$ resistor?', (72 / 13) / 3, 'A'),
+    num(26, 3, 'B', 'An uncharged $10\\ \\mu\\mathrm{F}$ capacitor is charged through a $150\\ \\mathrm{k\\Omega}$ resistor by a $9.0\\ \\mathrm{V}$ battery. What is the capacitor voltage $2.0\\ \\mathrm{s}$ after the switch closes?', 9 * (1 - Math.exp(-2 / 1.5)), 'V'),
+    mc(26, 3, 'T', 'An ideal voltmeter is wired by mistake in series with a resistor and a battery. What happens?',
+      'It reads almost the full emf, and almost no current flows', ['It reads zero, and the current is unchanged', 'It reads the voltage across the resistor only', 'A very large current flows and burns it out', 'It reads half the emf']),
+    sym(26, 3, 'A capacitor discharges through a resistor $R$. Use $C$ and ln. How long does its voltage take to fall to half its starting value?', 't', ['R', 'C'], 'R*C*ln(2)'),
+    num(26, 4, 'A', 'A $3.3\\ \\mu\\mathrm{F}$ capacitor charged to $15\\ \\mathrm{V}$ discharges through an $82\\ \\mathrm{k\\Omega}$ resistor. How long until its stored energy has fallen to 10% of the starting value?', 82e3 * 3.3e-6 * Math.log(10) / 2, 's'),
+    num(26, 4, 'B', 'A $6.0\\ \\mathrm{V}$ battery charges an uncharged $50\\ \\mu\\mathrm{F}$ capacitor through a $10\\ \\mathrm{k\\Omega}$ resistor. What current flows $0.80\\ \\mathrm{s}$ after the switch closes?', 1000 * (6 / 1e4) * Math.exp(-0.8 / 0.5), 'mA'),
+    sym(26, 4, 'A battery of emf $E$ charges an uncharged capacitor $C$ through a resistor $R$. Use ln. How long does the capacitor take to reach voltage $V$?', 't', ['R', 'C', 'E', 'V'], 'R*C*ln(E/(E-V))', { E: [2, 3], V: [0.5, 1.5] }),
+
+    // ==== 27 Magnetic Field and Magnetic Forces
+    mc(27, 1, 'A', 'A proton moves due north through a magnetic field that points straight up. Which way is the magnetic force on it?',
+      'East', ['West', 'North', 'Down', 'There is no force']),
+    mc(27, 1, 'B', 'A charged particle moves through a region with only a uniform magnetic field. Its speed:',
+      'Stays constant, because the magnetic force is always perpendicular to its velocity', ['Increases steadily', 'Decreases until it stops', 'Stays constant only if it moves parallel to the field', 'Goes up and down as it circles']),
+    num(27, 2, 'A', 'An electron moves at $3.0 \\times 10^{6}\\ \\mathrm{m/s}$ at right angles to a $4.5\\ \\mathrm{mT}$ magnetic field. What is the size of the force on it?' + tQ + '.' + big, QE * 3e6 * 4.5e-3, 'N'),
+    num(27, 2, 'B', 'A straight wire $0.65\\ \\mathrm{m}$ long carries $7.5\\ \\mathrm{A}$ in a $0.38\\ \\mathrm{T}$ field. The field makes a $52^\\circ$ angle with the wire. What is the size of the force on the wire?', 0.65 * 7.5 * 0.38 * Math.sin(52 * D), 'N'),
+    sym(27, 2, 'Solve $r = \\dfrac{mv}{qB}$ for $B$.', 'B', ['m', 'v', 'q', 'r'], 'm*v/(q*r)'),
+    num(27, 3, 'A', 'A proton moves at $4.2 \\times 10^{6}\\ \\mathrm{m/s}$ at right angles to a $0.85\\ \\mathrm{T}$ field. What is the radius of its circular path?' + tQ + ' and $m_p = 1.67 \\times 10^{-27}\\ \\mathrm{kg}$.', 100 * MP * 4.2e6 / (QE * 0.85), 'cm'),
+    num(27, 3, 'B', 'A rectangular coil of 80 turns measures $0.12\\ \\mathrm{m}$ by $0.20\\ \\mathrm{m}$ and carries $2.4\\ \\mathrm{A}$. It sits in a $0.55\\ \\mathrm{T}$ field, with the normal to the coil at $40^\\circ$ to the field. What is the size of the torque on it?', 80 * 2.4 * 0.024 * 0.55 * Math.sin(40 * D), 'N·m'),
+    mc(27, 3, 'T', 'Ions pass straight through a velocity selector with crossed electric and magnetic fields. An ion with the same charge but twice the speed enters. What happens to it?',
+      'It is pushed sideways in the direction of the magnetic force', ['It passes straight through, because its charge is the same', 'It is pushed sideways in the direction of the electric force', 'It is pushed sideways only if its mass is different', 'It moves in a circle half as big']),
+    sym(27, 3, 'A particle of charge $q$ and mass $m$ circles in a uniform field $B$. Use $\\pi$. How many revolutions does it make per second?', 'f', ['q', 'B', 'm'], 'q*B/(2*pi*m)'),
+    num(27, 4, 'A', 'Singly charged ions of mass $3.82 \\times 10^{-26}\\ \\mathrm{kg}$ are accelerated from rest through $1500\\ \\mathrm{V}$, then enter a $0.20\\ \\mathrm{T}$ field at right angles. What is the radius of their path?' + tQ + '.', 100 * Math.sqrt(2 * 3.82e-26 * 1500 / QE) / 0.20, 'cm'),
+    num(27, 4, 'B', 'A copper strip $0.40\\ \\mathrm{mm}$ thick carries $25\\ \\mathrm{A}$ in a $1.2\\ \\mathrm{T}$ field perpendicular to the strip. Copper has $8.5 \\times 10^{28}$ free electrons per cubic metre. What is the Hall voltage?' + tQ + '.', 1e6 * 25 * 1.2 / (8.5e28 * QE * 4e-4), 'µV'),
+    sym(27, 4, 'A singly charged ion of charge $q$ and mass $m$ is accelerated from rest through potential difference $V$, then enters a field $B$ at right angles. What is the radius of its path?', 'r', ['m', 'V', 'q', 'B'], 'sqrt(2*m*V/q)/B'),
+
+    // ==== 28 Sources of Magnetic Field
+    mc(28, 1, 'A', 'Two long parallel wires carry currents in opposite directions. The wires:',
+      'Repel each other', ['Attract each other', 'Exert no force, because their fields cancel', 'Twist until they are perpendicular', 'Attract only if the currents are equal']),
+    mc(28, 1, 'B', 'Inside a long, tightly wound solenoid, the magnetic field is:',
+      'Nearly uniform, set by the turns per metre and the current, not the radius', ['Strongest on the axis and weaker near the windings', 'Zero, because the fields from opposite sides cancel', 'Larger for a solenoid with a larger radius', 'Set by the total number of turns, whatever the length']),
+    num(28, 2, 'A', 'A long straight wire carries $12\\ \\mathrm{A}$. What is the magnetic field $4.5\\ \\mathrm{cm}$ from it?' + tMu, 1e6 * MU * 12 / (2 * Math.PI * 0.045), 'µT'),
+    num(28, 2, 'B', 'A solenoid $0.35\\ \\mathrm{m}$ long has 900 turns and carries $2.8\\ \\mathrm{A}$. What is the field inside it?' + tMu, 1000 * MU * (900 / 0.35) * 2.8, 'mT'),
+    sym(28, 2, 'Solve $B = \\dfrac{\\mu_0 I}{2\\pi r}$ for $I$.', 'I', ['B', 'r', 'mu0'], '2*pi*r*B/mu0'),
+    num(28, 3, 'A', 'Two long parallel wires $8.0\\ \\mathrm{cm}$ apart carry $5.0\\ \\mathrm{A}$ and $9.0\\ \\mathrm{A}$. What is the force on each metre of wire?' + tMu + big, MU * 5 * 9 / (2 * Math.PI * 0.08), 'N/m'),
+    num(28, 3, 'B', 'A flat circular coil of 50 turns has radius $6.0\\ \\mathrm{cm}$ and carries $1.5\\ \\mathrm{A}$. What is the field at its centre?' + tMu, 1000 * 50 * MU * 1.5 / (2 * 0.06), 'mT'),
+    mc(28, 3, 'T', 'A long solid wire carries a current spread evenly over its cross-section. Inside the wire, the magnetic field:',
+      'Grows in proportion to the distance from the axis', ['Is zero everywhere', 'Equals its value at the surface everywhere', 'Falls off as 1 over the distance from the axis', 'Grows with the square of the distance from the axis']),
+    sym(28, 3, 'A toroid has $N$ turns and carries current $I$. Use $\\mu_0$ and $\\pi$. What is the field inside it, a distance $r$ from its centre?', 'B', ['mu0', 'N', 'I', 'r'], 'mu0*N*I/(2*pi*r)'),
+    num(28, 4, 'A', 'Two long parallel wires are $10\\ \\mathrm{cm}$ apart and carry $6.0\\ \\mathrm{A}$ each in opposite directions. What is the field at a point between them, $4.0\\ \\mathrm{cm}$ from one wire?' + tMu, 1e6 * (MU * 6 / (2 * Math.PI * 0.04) + MU * 6 / (2 * Math.PI * 0.06)), 'µT'),
+    num(28, 4, 'B', 'A long solid wire of radius $2.5\\ \\mathrm{mm}$ carries $18\\ \\mathrm{A}$ spread evenly over its cross-section. What is the field $1.0\\ \\mathrm{mm}$ from its axis?' + tMu, 1000 * MU * 18 * 0.001 / (2 * Math.PI * 2.5e-3 * 2.5e-3), 'mT'),
+    sym(28, 4, 'A long solid wire of radius $R$ carries current $I$ spread evenly over its cross-section. Use $\\mu_0$ and $\\pi$. What is the field a distance $r$ from the axis, inside the wire?', 'B', ['mu0', 'I', 'r', 'R'], 'mu0*I*r/(2*pi*R^2)'),
+
+    // ==== 29 Electromagnetic Induction
+    mc(29, 1, 'A', 'The north pole of a bar magnet is pushed toward a flat wire loop. What current is induced, as seen from the magnet\'s side?',
+      'Counterclockwise, and the loop repels the magnet', ['Clockwise, and the loop attracts the magnet', 'Counterclockwise, and the loop attracts the magnet', 'Clockwise, and the loop repels the magnet', 'None until the magnet stops moving']),
+    mc(29, 1, 'B', 'A flat wire loop sits in a uniform, steady magnetic field. Which of these does NOT induce an emf in the loop?',
+      'Sliding the loop sideways while it stays inside the field', ['Rotating the loop about one of its diameters', 'Squeezing the loop to a smaller area', 'Increasing the strength of the field', 'Pulling the loop out of the field']),
+    num(29, 2, 'A', 'A single loop of area $0.065\\ \\mathrm{m^2}$ is perpendicular to a magnetic field that is decreasing at $0.24\\ \\mathrm{T/s}$. What emf is induced?', 1000 * 0.065 * 0.24, 'mV'),
+    num(29, 2, 'B', 'A metal rod $0.45\\ \\mathrm{m}$ long moves at $3.8\\ \\mathrm{m/s}$ at right angles to itself and to a $0.62\\ \\mathrm{T}$ field. What emf is induced across it?', 0.62 * 0.45 * 3.8, 'V'),
+    sym(29, 2, 'The emf of a sliding rod is $E = BLv$. Solve for $v$.', 'v', ['E', 'B', 'L'], 'E/(B*L)'),
+    num(29, 3, 'A', 'A search coil has 120 turns, an area of $3.6\\ \\mathrm{cm^2}$ and a resistance of $25\\ \\Omega$. It is connected to a charge meter with a resistance of $40\\ \\Omega$. It is turned quickly from facing a $0.072\\ \\mathrm{T}$ field to lying edge-on to it. How much charge flows?', 1e6 * 120 * 0.072 * 3.6e-4 / 65, 'µC'),
+    num(29, 3, 'B', 'A generator coil has 200 turns and an area of $0.015\\ \\mathrm{m^2}$. It spins at $60$ revolutions per second in a $0.35\\ \\mathrm{T}$ field. What is its peak emf?', 200 * 0.35 * 0.015 * 2 * Math.PI * 60, 'V'),
+    mc(29, 3, 'T', 'A metal rod lies across two frictionless rails joined by a resistor, in a uniform magnetic field. The rod is given a push and let go. What happens next?',
+      'It slows down, fastest at first, and its kinetic energy becomes heat in the resistor', ['It keeps moving at constant speed, because the rails are frictionless', 'It speeds up, because the induced current pushes it forward', 'It slows down at a constant rate until it stops', 'It slows down, and its kinetic energy is stored in the magnetic field']),
+    sym(29, 3, 'A coil of $N$ turns and area $A$ spins at angular speed $\\omega$ in a field $B$. What is its peak emf?', 'E', ['N', 'B', 'A', 'omega'], 'N*B*A*omega'),
+    num(29, 4, 'A', 'A rod lies across frictionless rails $0.42\\ \\mathrm{m}$ apart, joined by a $1.8\\ \\Omega$ resistor, in a $0.75\\ \\mathrm{T}$ field perpendicular to the rails. What force keeps the rod moving at a steady $5.5\\ \\mathrm{m/s}$?', 0.75 * 0.75 * 0.42 * 0.42 * 5.5 / 1.8, 'N'),
+    num(29, 4, 'B', 'A long solenoid of radius $2.0\\ \\mathrm{cm}$ has a field inside that is increasing at $0.035\\ \\mathrm{T/s}$. What is the size of the induced electric field $3.5\\ \\mathrm{cm}$ from its axis, outside the solenoid?' + big, (0.02 * 0.02 / (2 * 0.035)) * 0.035, 'V/m'),
+    sym(29, 4, 'A rod of mass $m$ and length $L$ slides down two vertical frictionless rails joined at the bottom by a resistor $R$. A horizontal field $B$ is perpendicular to the rails. Use $g$. What is the rod\'s terminal speed?', 'v', ['m', 'g', 'R', 'B', 'L'], 'm*g*R/(B^2*L^2)'),
+
+    // ==== 30 Inductance
+    mc(30, 1, 'A', 'The current through an inductor is increasing. The self-induced emf:',
+      'Opposes the increase, so the end where the current enters is at the higher potential', ['Helps the increase, so the end where the current enters is at the lower potential', 'Is zero, because the inductor has no resistance', 'Opposes the current itself, whatever the current is doing', 'Opposes the increase, so the end where the current enters is at the lower potential']),
+    mc(30, 1, 'B', 'In an ideal LC circuit, at the instant the capacitor\'s charge is zero:',
+      'The current is at its maximum and all the energy is in the inductor\'s magnetic field', ['The current is zero and all the energy is in the capacitor', 'The current is at its maximum and the energy is split evenly', 'All the energy has been lost as heat', 'The current is zero and all the energy is in the inductor']),
+    num(30, 2, 'A', 'Two coils have a mutual inductance of $2.6 \\times 10^{-4}\\ \\mathrm{H}$. The current in the first rises at $650\\ \\mathrm{A/s}$. What emf is induced in the second?', 1000 * 2.6e-4 * 650, 'mV'),
+    num(30, 2, 'B', 'How much energy is stored in an $85\\ \\mathrm{mH}$ inductor carrying $1.6\\ \\mathrm{A}$?', 0.5 * 0.085 * 1.6 * 1.6, 'J'),
+    sym(30, 2, 'Solve $U = \\frac{1}{2}LI^2$ for $I$.', 'I', ['U', 'L'], 'sqrt(2*U/L)'),
+    num(30, 3, 'A', 'A solenoid $0.12\\ \\mathrm{m}$ long and $0.80\\ \\mathrm{cm}$ in radius has 600 turns. What is its self-inductance?' + tMu, 1000 * MU * 600 * 600 * Math.PI * 0.008 * 0.008 / 0.12, 'mH'),
+    num(30, 3, 'B', 'A $12\\ \\mathrm{V}$ battery is switched on in series with an $8.0\\ \\Omega$ resistor and a $0.24\\ \\mathrm{H}$ inductor. What is the current $20\\ \\mathrm{ms}$ later?', 1.5 * (1 - Math.exp(-0.02 / 0.03)), 'A'),
+    mc(30, 3, 'T', 'A battery is switched on in a series circuit with a resistor and an inductor. At the instant the switch closes:',
+      'The current is zero and the full battery voltage is across the inductor', ['The current is at its maximum and the inductor voltage is zero', 'The current jumps straight to $E/R$', 'The current is zero and the full battery voltage is across the resistor', 'The inductor acts like a plain wire']),
+    sym(30, 3, 'What is the angular frequency of an ideal LC circuit?', '\\omega', ['L', 'C'], '1/sqrt(L*C)'),
+    num(30, 4, 'A', 'In an ideal LC circuit, $L = 40\\ \\mathrm{mH}$ and $C = 2.5\\ \\mu\\mathrm{F}$. The capacitor starts charged to $18\\ \\mathrm{V}$ with no current. What is the largest current that flows?', 18 * Math.sqrt(2.5e-6 / 0.04), 'A'),
+    num(30, 4, 'B', 'A battery is switched on in series with a $12\\ \\Omega$ resistor and a $0.35\\ \\mathrm{H}$ inductor. How long does the current take to reach 90% of its final value?', 1000 * (0.35 / 12) * Math.log(10), 'ms'),
+    sym(30, 4, 'A solenoid of length $l$ and radius $r$ has $N$ turns. Use $\\mu_0$ and $\\pi$. What is its self-inductance?', 'L', ['mu0', 'N', 'r', 'l'], 'mu0*N^2*pi*r^2/l'),
+
+    // ==== 31 Alternating Current
+    mc(31, 1, 'A', 'A series L-R-C circuit is driven at its resonance frequency. Which is true?',
+      'The current is at its maximum and is in phase with the source voltage', ['The impedance is at its maximum and the current at its minimum', 'The voltages across $L$ and across $C$ are each zero', 'The current leads the source voltage by $90^\\circ$', 'The impedance equals $X_L + X_C$']),
+    mc(31, 1, 'B', 'The frequency of the AC source across a capacitor is doubled. The capacitor\'s reactance:',
+      'Halves, so more current flows', ['Doubles, so less current flows', 'Stays the same', 'Becomes four times as large', 'Halves, so less current flows']),
+    num(31, 2, 'A', 'A delicate filament breaks if the current ever goes above $2.2\\ \\mathrm{A}$. What is the largest rms current of a sine-wave AC that is safe?', 2.2 / Math.SQRT2, 'A'),
+    num(31, 2, 'B', 'What is the reactance of a $0.45\\ \\mathrm{H}$ inductor at $60\\ \\mathrm{Hz}$?', 2 * Math.PI * 60 * 0.45, 'Ω'),
+    sym(31, 2, 'Solve $X_C = \\dfrac{1}{\\omega C}$ for $C$.', 'C', ['omega', 'XC'], '1/(omega*XC)'),
+    num(31, 3, 'A', 'A $180\\ \\Omega$ resistor, a $0.50\\ \\mathrm{H}$ inductor and an $8.0\\ \\mu\\mathrm{F}$ capacitor are in series across a source with voltage amplitude $50\\ \\mathrm{V}$ and angular frequency $400\\ \\mathrm{rad/s}$. What is the current amplitude?', 50 / Math.sqrt(180 * 180 + Math.pow(400 * 0.5 - 1 / (400 * 8e-6), 2)), 'A'),
+    num(31, 3, 'B', 'A series circuit has $L = 25\\ \\mathrm{mH}$ and $C = 0.47\\ \\mu\\mathrm{F}$. What is its resonance frequency?', 1 / (2 * Math.PI * Math.sqrt(0.025 * 0.47e-6)), 'Hz'),
+    mc(31, 3, 'T', 'In a series L-R-C circuit, the rms voltages across $R$, $L$ and $C$ are $40\\ \\mathrm{V}$, $90\\ \\mathrm{V}$ and $60\\ \\mathrm{V}$. What is the rms voltage of the source?',
+      '50 V', ['190 V', '70 V', '130 V', '10 V']),
+    sym(31, 3, 'What is the impedance of a series circuit with resistance $R$, inductance $L$ and capacitance $C$, driven at angular frequency $\\omega$?', 'Z', ['R', 'omega', 'L', 'C'], 'sqrt(R^2+(omega*L-1/(omega*C))^2)'),
+    num(31, 4, 'A', 'A $180\\ \\Omega$ resistor, a $0.50\\ \\mathrm{H}$ inductor and an $8.0\\ \\mu\\mathrm{F}$ capacitor are in series across a source with voltage amplitude $50\\ \\mathrm{V}$ and angular frequency $400\\ \\mathrm{rad/s}$. What is the average power delivered?', 0.5 * Math.pow(50 / Math.sqrt(180 * 180 + Math.pow(200 - 312.5, 2)), 2) * 180, 'W'),
+    num(31, 4, 'B', 'An ideal transformer has 400 primary turns connected to $120\\ \\mathrm{V}$ rms. Its 2400-turn secondary powers a $1.5\\ \\mathrm{k\\Omega}$ resistor. What rms current flows in the primary?', (120 * 6 / 1500) * 6, 'A'),
+    sym(31, 4, 'What is the power factor of a series circuit with resistance $R$, inductance $L$ and capacitance $C$, driven at angular frequency $\\omega$?', '\\cos\\phi', ['R', 'omega', 'L', 'C'], 'R/sqrt(R^2+(omega*L-1/(omega*C))^2)'),
+
+    // ==== 32 Electromagnetic Waves
+    mc(32, 1, 'A', 'In an electromagnetic wave, $\\vec{E}$ points along $+y$ and $\\vec{B}$ points along $+z$ at some instant. Which way is the wave travelling?',
+      '$+x$', ['$-x$', '$+z$', '$-y$', 'You cannot tell without the frequency']),
+    mc(32, 1, 'B', 'Which statement is true for an electromagnetic wave in vacuum?',
+      '$E$ and $B$ oscillate in phase, and $E = cB$ at every point', ['$E$ and $B$ are $90^\\circ$ out of phase', '$\\vec{E}$ is parallel to $\\vec{B}$', 'Waves of higher frequency travel faster', '$B = cE$ at every point']),
+    num(32, 2, 'A', 'What is the wavelength of a $2.45\\ \\mathrm{GHz}$ microwave?' + tC, 100 * C0 / 2.45e9, 'cm'),
+    num(32, 2, 'B', 'An electromagnetic wave has an electric field amplitude of $380\\ \\mathrm{V/m}$. What is its magnetic field amplitude?' + tC, 1e6 * 380 / C0, 'µT'),
+    sym(32, 2, 'Solve $I = \\frac{1}{2}\\varepsilon_0 c E^2$ for $E$.', 'E', ['I', 'eps0', 'c'], 'sqrt(2*I/(eps0*c))'),
+    num(32, 3, 'A', 'Sunlight reaches the top of the atmosphere with an intensity of $1.36\\ \\mathrm{kW/m^2}$. What is the electric field amplitude?' + tE0 + tC, Math.sqrt(2 * 1360 / (EPS * C0)), 'V/m'),
+    num(32, 3, 'B', 'A $5.0\\ \\mathrm{mW}$ laser beam has a diameter of $1.2\\ \\mathrm{mm}$. What is its intensity?', 5e-3 / (Math.PI * 6e-4 * 6e-4), 'W/m²'),
+    mc(32, 3, 'T', 'The same light beam falls straight onto a perfect mirror and then onto a perfectly black surface. Compare the radiation pressure:',
+      'The mirror feels twice the pressure of the black surface', ['The black surface feels twice the pressure of the mirror', 'Both feel the same pressure', 'The mirror feels none, because it absorbs nothing', 'The black surface feels four times the pressure of the mirror']),
+    sym(32, 3, 'A small source radiates power $P$ evenly in all directions. Use $\\pi$. What is the intensity a distance $r$ away?', 'I', ['P', 'r'], 'P/(4*pi*r^2)'),
+    num(32, 4, 'A', 'Sunlight of intensity $1.36\\ \\mathrm{kW/m^2}$ falls straight onto a perfectly reflecting sail of area $2.5\\ \\mathrm{m^2}$. What is the force on the sail?' + tC + big, 2 * 1360 * 2.5 / C0, 'N'),
+    num(32, 4, 'B', 'A $50\\ \\mathrm{kW}$ transmitter radiates evenly in all directions. What is the magnetic field amplitude $12\\ \\mathrm{km}$ away?' + tE0 + tC, 1e9 * Math.sqrt(2 * (5e4 / (4 * Math.PI * 1.2e4 * 1.2e4)) / (EPS * C0)) / C0, 'nT'),
+    sym(32, 4, 'A small source radiates power $P$ evenly in all directions. Use $\\varepsilon_0$, $c$ and $\\pi$. What is the electric field amplitude a distance $r$ away?', 'E', ['P', 'r', 'eps0', 'c'], 'sqrt(P/(2*pi*r^2*eps0*c))'),
+
+    // ==== 33 The Nature and Propagation of Light
+    mc(33, 1, 'A', 'Light passes from air into water. What happens?',
+      'Its speed and wavelength decrease, and its frequency stays the same', ['Its frequency and speed decrease, and its wavelength stays the same', 'Its wavelength increases, and its speed decreases', 'Its speed, wavelength and frequency all decrease', 'Its speed decreases, and its wavelength and frequency stay the same']),
+    mc(33, 1, 'B', 'Total internal reflection can happen when light:',
+      'Goes from glass toward air at an angle larger than the critical angle', ['Goes from air toward glass at an angle larger than the critical angle', 'Goes from glass toward air at any angle', 'Hits a mirror at $90^\\circ$', 'Goes from water into glass at a steep angle']),
+    num(33, 2, 'A', 'A liquid has a refractive index of $1.38$. What is the speed of light in it?' + tC + big, C0 / 1.38, 'm/s'),
+    num(33, 2, 'B', 'Light in air strikes glass ($n = 1.52$) at $38^\\circ$ to the normal. What is the angle of refraction?', Math.asin(Math.sin(38 * D) / 1.52) / D, '°'),
+    sym(33, 2, 'Solve $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$ for $n_2$.', 'n_2', ['n1', 'theta1', 'theta2'], 'n1*sin(theta1)/sin(theta2)'),
+    num(33, 3, 'A', 'What is the critical angle for light inside glass ($n = 1.58$) striking a boundary with water ($n = 1.33$)?', Math.asin(1.33 / 1.58) / D, '°'),
+    num(33, 3, 'B', 'Unpolarized light of intensity $850\\ \\mathrm{W/m^2}$ passes through two polarizers whose axes are $35^\\circ$ apart. What intensity comes out?', 425 * Math.pow(Math.cos(35 * D), 2), 'W/m²'),
+    mc(33, 3, 'T', 'Unpolarized light reflects off glass at Brewster\'s angle. Which is true?',
+      'The reflected light is fully polarized, and the reflected and refracted rays are $90^\\circ$ apart', ['The reflected light is still unpolarized', 'The reflected light is fully polarized, and there is no refracted ray', 'The reflected light is partly polarized, and the reflected ray is perpendicular to the surface', 'The refracted light is fully polarized, and the reflected light is unpolarized']),
+    sym(33, 3, 'Unpolarized light of intensity $I_0$ passes through three polarizers. The first and last are crossed at $90^\\circ$, and the middle one is at angle $\\theta$ to the first. What intensity comes out?', 'I', ['I0', 'theta'], 'I0/2*cos(theta)^2*sin(theta)^2'),
+    num(33, 4, 'A', 'Unpolarized light of intensity $600\\ \\mathrm{W/m^2}$ passes through three polarizers. The first and last are crossed at $90^\\circ$, and the middle one is at $25^\\circ$ to the first. What intensity comes out?', 300 * Math.pow(Math.cos(25 * D), 2) * Math.pow(Math.sin(25 * D), 2), 'W/m²'),
+    num(33, 4, 'B', 'An optical fibre has a core with $n = 1.48$ and cladding with $n = 1.46$. What is the largest angle to the axis at which light from air can enter the end and still be trapped by total internal reflection?', Math.asin(Math.sqrt(1.48 * 1.48 - 1.46 * 1.46)) / D, '°'),
+    sym(33, 4, 'An optical fibre has a core of index $n_1$ and cladding of index $n_2$. Light enters its end from air at the largest angle $\\theta$ that is still trapped. What is $\\sin\\theta$?', '\\sin\\theta', ['n1', 'n2'], 'sqrt(n1^2-n2^2)', { n1: [1.5, 2], n2: [1, 1.4] }),
+
+    // ==== 34 Geometric Optics
+    mc(34, 1, 'A', 'A convex mirror forms an image of a real object. The image is:',
+      'Always virtual, upright and smaller than the object', ['Always real and upside down', 'Virtual, upright and larger than the object', 'Real, upright and smaller than the object', 'Real or virtual, depending on the object distance']),
+    mc(34, 1, 'B', 'An object sits between a converging lens and its focal point. The image is:',
+      'Virtual, upright and enlarged, on the same side as the object', ['Real, upside down and enlarged, on the far side', 'Real, upside down and smaller', 'Not formed at all', 'Virtual, upside down and smaller']),
+    num(34, 2, 'A', 'A concave mirror has a radius of curvature of $42\\ \\mathrm{cm}$. An object is $35\\ \\mathrm{cm}$ in front of it. How far from the mirror is the image?', lens(21, 35), 'cm'),
+    num(34, 2, 'B', 'An object is $18.0\\ \\mathrm{cm}$ from a converging lens of focal length $12.5\\ \\mathrm{cm}$. How far from the lens is the image?', lens(12.5, 18), 'cm'),
+    sym(34, 2, 'A thin lens has both surfaces with radius $R$ (convex on both sides), and refractive index $n$. Use the lensmaker\'s equation. What is its focal length?', 'f', ['R', 'n'], 'R/(2*(n-1))', { n: [1.3, 1.8] }),
+    num(34, 3, 'A', 'An object is $25\\ \\mathrm{cm}$ from a diverging lens of focal length $-15\\ \\mathrm{cm}$. What is the magnification? Include the sign.', -lens(-15, 25) / 25, ''),
+    num(34, 3, 'B', 'A thin glass lens ($n = 1.55$) has $R_1 = +20\\ \\mathrm{cm}$ and $R_2 = -32\\ \\mathrm{cm}$. What is its focal length?', 1 / (0.55 * (1 / 20 + 1 / 32)), 'cm'),
+    mc(34, 3, 'T', 'A glass converging lens is moved from air into water. Its focal length:',
+      'Gets longer', ['Gets shorter', 'Stays the same', 'Changes sign, so the lens becomes diverging', 'Becomes infinite']),
+    sym(34, 3, 'Two thin lenses with focal lengths $f_1$ and $f_2$ are placed in contact. What is the focal length of the pair?', 'f', ['f1', 'f2'], 'f1*f2/(f1+f2)'),
+    num(34, 4, 'A', 'An object is $13\\ \\mathrm{cm}$ in front of a converging lens ($f = 8.0\\ \\mathrm{cm}$). A second converging lens ($f = 12.0\\ \\mathrm{cm}$) is $35\\ \\mathrm{cm}$ beyond the first. How far beyond the second lens is the final image?', lens(12, 35 - lens(8, 13)), 'cm'),
+    num(34, 4, 'B', 'A concave mirror forms an upright image 2.6 times as tall as an object placed $9.5\\ \\mathrm{cm}$ in front of it. What is the focal length of the mirror?', 1 / (1 / 9.5 - 1 / (2.6 * 9.5)), 'cm'),
+    sym(34, 4, 'A converging lens of focal length $f$ forms a real image that is $M$ times as tall as the object. How far from the lens is the object?', 'd_o', ['f', 'M'], 'f*(M+1)/M')
+  ];
+  ITEMS.forEach(function (it) { it.id = 'T' + (it.ch < 10 ? '0' : '') + it.ch + '-' + it.rung + it.v; });
+
+  // ---------------------------------------------------------- number reader
+var SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  function unsuper(s) { return String(s).replace(/([⁻⁺]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (m, sg, d) { return '^(' + (sg === '⁻' ? '-' : '') + d.split('').map(function (c) { return SUPS.indexOf(c); }).join('') + ')'; }); }
+  function readNumber(raw) {
+    var s = unsuper(String(raw || '').trim()).replace(/[·⋅∙]/g, '*');
+    if (/[x×X*]\s*10\s*[-−–]\s*\d/.test(s)) { return { error: 'Put a ^ before the power, like 2.5x10^-3.' }; }
+    s = s.replace(/(\d\.?)\s+(10\s*\^)/g, '$1*$2');
+    if (!s) { return { error: 'Your answer appears here as you type.' }; }
+    if (s.indexOf('□') >= 0) { return { error: 'Fill in the empty box first.' }; }
+    if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) { s = s.replace(/,/g, ''); }
+    s = s.replace(/\s+/g, '').replace(/[×xX]/g, '*').replace(/[−–]/g, '-').replace(/,/g, '.');
+    if (/[a-df-zA-DF-Z]/.test(s.replace(/\d(?:\.\d*)?e[-+]?\d/gi, ''))) { return { error: 'Type the number only. The unit is already shown next to the box.' }; }
+    var i = 0;
+    function peek() { return s[i]; }
+    function numberLit() {
+      var m = /^(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/i.exec(s.slice(i));
+      if (!m) { throw new Error('bad'); }
+      i += m[0].length; return parseFloat(m[0]);
+    }
+    function atom() {
+      if (peek() === '(') { i++; var v = expr(); if (peek() !== ')') { throw new Error('bad'); } i++; return v; }
+      if (peek() === '-') { i++; return -atom(); }
+      if (peek() === '+') { i++; return atom(); }
+      return numberLit();
+    }
+    function power() { var b = atom(); if (peek() === '^') { i++; return Math.pow(b, power()); } return b; }
+    function term() {
+      var v = power();
+      while (peek() === '*' || peek() === '/') { var op = s[i++]; var r = power(); v = op === '*' ? v * r : v / r; }
+      return v;
+    }
+    function expr() {
+      var v = term();
+      while (peek() === '+' || peek() === '-') { var op = s[i++]; var r = term(); v = op === '+' ? v + r : v - r; }
+      return v;
+    }
+    try {
+      var val = expr();
+      if (i !== s.length || !isFinite(val)) { throw new Error('bad'); }
+      return { value: val };
+    } catch (e) { return { error: 'That is not a number we can read. Try a form like 0.25, 1/4, 2.5e8 or 3x10^8.' }; }
+  }
+  function fmt(v) {
+    if (v === 0) { return '0'; }
+    var a = Math.abs(v);
+    if (a >= 1e6 || a < 1e-3) {
+      var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e);
+      m = parseFloat(m.toPrecision(6));
+      if (Math.abs(m) >= 10) { m /= 10; e += 1; }
+      return m + ' × 10' + String(e).split('').map(function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || (c === '-' ? '⁻' : c); }).join('');
+    }
+    return String(parseFloat(v.toPrecision(8)));
+  }
+
+  // ---------------------------------------------------------- expression reader (answers in letters)
+  var FUNCS = ['sqrt', 'sin', 'cos', 'tan', 'ln'];
+  var DISPLAY = { theta: 'θ', mu: 'μ', rho: 'ρ', lambda: 'λ', pi: 'π', dT: 'ΔT', 'do': 'dₒ', di: 'dᵢ', Np: 'Nₚ', Ns: 'Nₛ', Vp: 'Vₚ', Vs: 'Vₛ',
+                  eps0: 'ε₀', mu0: 'μ₀', omega: 'ω', alpha: 'α', tau: 'τ', theta1: 'θ₁', theta2: 'θ₂', XC: 'X_C' };
+  var SUBDIGITS = '₀₁₂₃₄₅₆₇₈₉';
+  function showVar(n) {
+    if (DISPLAY[n]) { return DISPLAY[n]; }
+    return n.replace(/\d+$/, function (d) { return d.split('').map(function (c) { return SUBDIGITS[+c]; }).join(''); });
+  }
+  function normalize(raw) {
+    return String(raw || '')
+      .replace(/[−–—]/g, '-').replace(/[×·∙⋅]/g, '*').replace(/÷/g, '/').replace(/\*\*/g, '^')
+      .replace(/°/g, '*pi/180').replace(/²/g, '^2').replace(/³/g, '^3').replace(/√/g, 'sqrt')
+      .replace(/[₀-₉]/g, function (c) { return String(c.charCodeAt(0) - 0x2080); })
+      .replace(/ₒ/g, 'o').replace(/ᵢ/g, 'i').replace(/ₚ/g, 'p').replace(/ₛ/g, 's')
+      .replace(/θ/g, 'theta').replace(/[εϵ]/g, 'eps').replace(/ω/g, 'omega').replace(/α/g, 'alpha').replace(/τ/g, 'tau').replace(/[μµ]/g, 'mu').replace(/ρ/g, 'rho').replace(/λ/g, 'lambda').replace(/π/g, 'pi').replace(/Δ/g, 'd')
+      .replace(/[_\s]/g, '');
+  }
+  function SymErr(msg) { this.message = msg; }
+  function lex(s, vars) {
+    var names = vars.concat(FUNCS, ['pi']).sort(function (a, b) { return b.length - a.length; });
+    var out = [], i = 0;
+    while (i < s.length) {
+      var ch = s[i], rest = s.slice(i);
+      if (/[0-9.]/.test(ch)) {
+        var m = /^(\d+\.?\d*|\.\d+)/.exec(rest);
+        if (!m) { throw new SymErr('There is a stray decimal point.'); }
+        out.push({ t: 'num', v: parseFloat(m[0]) }); i += m[0].length; continue;
+      }
+      if ('+-*/^()'.indexOf(ch) >= 0) { out.push({ t: ch }); i++; continue; }
+      if (/[A-Za-z]/.test(ch)) {
+        var hit = null, k;
+        for (k = 0; k < names.length && !hit; k++) { if (rest.slice(0, names[k].length) === names[k]) { hit = names[k]; } }
+        if (!hit) {
+          var c = names.filter(function (n) { return rest.slice(0, n.length).toLowerCase() === n.toLowerCase(); });
+          if (c.length && c.filter(function (n) { return n.length === c[0].length; }).length === 1) { hit = c[0]; }
+        }
+        if (!hit) {
+          throw new SymErr('We don\'t know "' + /^[A-Za-z]+/.exec(rest)[0] + '". Use only the letters in the buttons below' +
+            ' (plus sqrt, sin, cos, tan, ln and pi).');
+        }
+        out.push(FUNCS.indexOf(hit) >= 0 ? { t: 'fn', v: hit } : (hit === 'pi' ? { t: 'pi' } : { t: 'var', v: hit }));
+        i += hit.length; continue;
+      }
+      if (ch === '□') { throw new SymErr('Fill in the empty box first.'); }
+      if (ch === '=') { throw new SymErr('Type only the right-hand side of the answer, without an = sign.'); }
+      throw new SymErr('We can\'t read the symbol "' + ch + '".');
+    }
+    return out;
+  }
+  function parseExpr(raw, vars) {
+    var s = normalize(raw);
+    if (!s) { return { error: 'Your answer appears here as you type.' }; }
+    var eq = /^([A-Za-z][A-Za-z0-9]*)=(.+)$/.exec(s);
+    if (eq) { s = eq[2]; }
+    try {
+      var toks = lex(s, vars), i = 0;
+      var peek = function () { return toks[i] || {}; };
+      var startsAtom = function (t) { return t.t === 'num' || t.t === 'var' || t.t === 'pi' || t.t === 'fn' || t.t === '('; };
+      var expr, unary;
+      var atom = function () {
+        var t = toks[i];
+        if (!t) { throw new SymErr('The answer stops too early. Something is missing at the end.'); }
+        if (t.t === 'num') { i++; return { k: 'num', v: t.v }; }
+        if (t.t === 'var') { i++; return { k: 'var', v: t.v }; }
+        if (t.t === 'pi') { i++; return { k: 'pi' }; }
+        if (t.t === '(') {
+          i++; var e = expr();
+          if (peek().t !== ')') { throw new SymErr('A bracket "(" is never closed.'); }
+          i++; return { k: 'par', a: e };
+        }
+        if (t.t === 'fn') {
+          i++;
+          if (!toks[i]) { throw new SymErr(t.v + ' needs something after it, like ' + t.v + '(x).'); }
+          var fnPow = null;
+          if (peek().t === '^') { i++; fnPow = atom(); if (!toks[i]) { throw new SymErr(t.v + ' needs something after it, like ' + t.v + '(x).'); } }
+          var arg = peek().t === '(' ? atom() : power();
+          var fnNode = { k: 'fn', f: t.v, a: arg.k === 'par' ? arg.a : arg };
+          return fnPow ? { k: 'pow', a: fnNode, b: fnPow } : fnNode;
+        }
+        throw new SymErr('Something is missing before "' + t.t + '".');
+      };
+      var power = function () {
+        var b = atom();
+        if (peek().t === '^') { i++; return { k: 'pow', a: b, b: unary() }; }
+        return b;
+      };
+      unary = function () {
+        if (peek().t === '-') { i++; return { k: 'neg', a: unary() }; }
+        if (peek().t === '+') { i++; return unary(); }
+        return power();
+      };
+      var term = function () {
+        var v = unary();
+        for (;;) {
+          var t = peek();
+          if (t.t === '*' || t.t === '/') { i++; var r = unary(); v = t.t === '*' ? { k: 'mul', a: v, b: r } : { k: 'div', a: v, b: r }; }
+          else if (startsAtom(t)) { v = { k: 'mul', a: v, b: power() }; }
+          else { return v; }
+        }
+      };
+      expr = function () {
+        var v = term();
+        while (peek().t === '+' || peek().t === '-') { var op = toks[i++].t; v = { k: 'add', op: op, a: v, b: term() }; }
+        return v;
+      };
+      var ast = expr();
+      if (i < toks.length) { throw new SymErr(toks[i].t === ')' ? 'There is an extra ")".' : 'We can\'t read the end of your answer.'); }
+      return { ast: ast };
+    } catch (e) {
+      if (e instanceof SymErr) { return { error: e.message }; }
+      throw e;
+    }
+  }
+  function evalAst(n, env) {
+    switch (n.k) {
+      case 'num': return n.v;
+      case 'var': return env[n.v];
+      case 'pi': return Math.PI;
+      case 'par': return evalAst(n.a, env);
+      case 'neg': return -evalAst(n.a, env);
+      case 'add': return n.op === '+' ? evalAst(n.a, env) + evalAst(n.b, env) : evalAst(n.a, env) - evalAst(n.b, env);
+      case 'mul': return evalAst(n.a, env) * evalAst(n.b, env);
+      case 'div': return evalAst(n.a, env) / evalAst(n.b, env);
+      case 'pow': return Math.pow(evalAst(n.a, env), evalAst(n.b, env));
+      case 'fn': return (n.f === 'ln' ? Math.log : Math[n.f])(evalAst(n.a, env));
+    }
+    return NaN;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function renderAst(n) {
+    function strip(x) { return x.k === 'par' ? strip(x.a) : x; }
+    function paren(x, need) { var h = R(x); return need ? '(' + h + ')' : h; }
+    function leadsWithNumber(x) {
+      x = strip(x);
+      if (x.k === 'num' || x.k === 'neg') { return true; }
+      if (x.k === 'mul' || x.k === 'pow') { return leadsWithNumber(x.a); }
+      return false;
+    }
+    function R(x) {
+      var s;
+      switch (x.k) {
+        case 'num': return esc(fmt(x.v));
+        case 'var': return /^[A-Za-z]/.test(showVar(x.v)) ? '<i>' + esc(showVar(x.v)) + '</i>' : esc(showVar(x.v));
+        case 'pi': return 'π';
+        case 'par': s = strip(x.a); return (s.k === 'div' || s.k === 'fn' || s.k === 'var' || s.k === 'num' || s.k === 'pi') ? R(s) : '(' + R(s) + ')';
+        case 'neg': s = strip(x.a); return '−' + paren(s, s.k === 'add' || s.k === 'neg');
+        case 'add': s = strip(x.b); return R(x.a) + (x.op === '+' ? ' + ' : ' − ') + paren(s, s.k === 'add' || s.k === 'neg');
+        case 'mul':
+          var a = strip(x.a), b = strip(x.b);
+          return paren(a, a.k === 'add') + (leadsWithNumber(b) ? ' · ' : '&#8239;') + paren(b, b.k === 'add' || b.k === 'neg');
+        case 'div': return '<span class="frac"><span>' + R(strip(x.a)) + '</span><span>' + R(strip(x.b)) + '</span></span>';
+        case 'pow':
+          var base = strip(x.a);
+          return paren(base, !(base.k === 'num' || base.k === 'var' || base.k === 'pi' || base.k === 'fn')) + '<sup>' + R(strip(x.b)) + '</sup>';
+        case 'fn':
+          if (x.f === 'sqrt') { return '<span class="rad">√<span>' + R(strip(x.a)) + '</span></span>'; }
+          return x.f + '(' + R(strip(x.a)) + ')';
+      }
+      return '';
+    }
+    return R(n);
+  }
+  // TeX for MathJax previews (the HTML renderAst above is the fallback when MathJax has not loaded).
+  var TEXVAR = { theta: '\\theta', mu: '\\mu', rho: '\\rho', lambda: '\\lambda', omega: '\\omega', phi: '\\phi', dT: '\\Delta T',
+                 eps0: '\\varepsilon_0', mu0: '\\mu_0', alpha: '\\alpha', tau: '\\tau', theta1: '\\theta_1', theta2: '\\theta_2' };
+  function renderTex(n, units) {
+    function strip(x) { return x.k === 'par' ? strip(x.a) : x; }
+    function simple(x) { return x.k === 'num' || x.k === 'var' || x.k === 'pi' || x.k === 'e'; }
+    function lead(x) { x = strip(x); if (x.k === 'num' || x.k === 'neg') { return true; } if (x.k === 'mul' || x.k === 'pow') { return lead(x.a); } return false; }
+    function wrap(h) { return /\\frac|\\sqrt/.test(h) ? '\\left(' + h + '\\right)' : '(' + h + ')'; }
+    function V(name) {
+      if (units) { return '\\mathrm{' + name + '}'; }
+      if (TEXVAR[name]) { return TEXVAR[name]; }
+      var m = /^([A-Za-z])([A-Za-z0-9]+)$/.exec(name);
+      return m ? m[1] + '_{' + m[2] + '}' : name;
+    }
+    function T(x) {
+      var s, a, b;
+      switch (x.k) {
+        case 'num': return String(x.v);
+        case 'var': return V(x.v);
+        case 'pi': return '\\pi ';
+        case 'e': return 'e';
+        case 'par': s = strip(x.a); return (s.k === 'div' || s.k === 'fn' || simple(s)) ? T(s) : wrap(T(s));
+        case 'neg': s = strip(x.a); return '-' + (s.k === 'add' || s.k === 'neg' ? wrap(T(s)) : T(s));
+        case 'add': s = strip(x.b); return T(x.a) + (x.op === '+' ? ' + ' : ' - ') + (s.k === 'add' || s.k === 'neg' ? wrap(T(s)) : T(s));
+        case 'mul':
+          a = strip(x.a); b = strip(x.b);
+          return (a.k === 'add' ? wrap(T(a)) : T(a)) + (lead(b) ? ' \\cdot ' : (units ? '\\,' : ' ')) + (b.k === 'add' || b.k === 'neg' ? wrap(T(b)) : T(b));
+        case 'div': return '\\frac{' + T(strip(x.a)) + '}{' + T(strip(x.b)) + '}';
+        case 'pow':
+          s = strip(x.a); b = strip(x.b);
+          var ex = b.k === 'div' ? T(strip(b.a)) + '/' + T(strip(b.b)) : T(b);
+          return (simple(s) ? '{' + T(s) + '}' : wrap(T(s))) + '^{' + ex + '}';
+        case 'fn':
+          if (x.f === 'sqrt') { return '\\sqrt{' + T(strip(x.a)) + '}'; }
+          if (x.f === 'exp') { return 'e^{' + T(strip(x.a)) + '}'; }
+          return '\\' + x.f + wrap(T(strip(x.a)));
+      }
+      return '';
+    }
+    return T(n);
+  }
+  // MathLive gives LaTeX; turn it into the plain syntax the graders read (\frac{a}{b} -> ((a)/(b)), v_{0} -> v0, \pi -> pi ...).
+  var L2P_NAMES = { pi: 'pi', theta: 'theta', phi: 'phi', varphi: 'phi', rho: 'rho', omega: 'omega', mu: 'mu', lambda: 'lambda',
+                    ln: 'ln', sin: 'sin', cos: 'cos', tan: 'tan', exp: 'exp', cdot: '*', times: '*', ast: '*', div: '/', Delta: 'd',
+                    exponentialE: 'e', mathrm: '', quad: '', qquad: '',
+                    varepsilon: 'eps', epsilon: 'eps', alpha: 'alpha', tau: 'tau' };
+  function latexToPlain(tex) {
+    var s = String(tex || '').replace(/\\placeholder(\[[^\]]*\])?\{[^}]*\}/g, '□'), i = 0;
+    function skip() { while (i < s.length && s.charAt(i) === ' ') { i++; } }
+    function group() {
+      skip();
+      if (s.charAt(i) === '{') { i++; var r = seq('}'); i++; return r; }
+      return token();
+    }
+    function command() {
+      i++;
+      var m = /^([A-Za-z]+|[\s\S])/.exec(s.slice(i)), name = m ? m[0] : '';
+      i += name.length;
+      if (name === 'frac' || name === 'dfrac' || name === 'tfrac') { var a = group(), b = group(); return '((' + a + ')/(' + b + '))'; }
+      if (name === 'sqrt') {
+        skip();
+        if (s.charAt(i) === '[') { var j = s.indexOf(']', i), idx = latexToPlain(s.slice(i + 1, j)); i = j + 1; return '((' + group() + ')^(1/(' + idx + ')))'; }
+        return 'sqrt(' + group() + ')';
+      }
+      if (name === 'operatorname' || name === 'mathrm' || name === 'text' || name === 'textrm' || name === 'mathit' || name === 'mathbf') { return group(); }
+      if (name === 'left' || name === 'right' || name === 'bigl' || name === 'bigr' || name === 'Bigl' || name === 'Bigr') {
+        skip();
+        var c = s.charAt(i); i++;
+        if (c === '\\') { var m2 = /^([A-Za-z]+|[\s\S])/.exec(s.slice(i)); c = m2 ? m2[0] : ''; i += c.length; }
+        if (c === '.') { return ''; }
+        if (c === 'lbrace' || c === '{' || c === 'lbrack' || c === '[') { return '('; }
+        if (c === 'rbrace' || c === '}' || c === 'rbrack' || c === ']') { return ')'; }
+        return c;
+      }
+      if (name === ',' || name === ';' || name === '!' || name === ':' || name === ' ') { return ''; }
+      if (Object.prototype.hasOwnProperty.call(L2P_NAMES, name)) { return L2P_NAMES[name]; }
+      return name;
+    }
+    function token() {
+      var c = s.charAt(i);
+      if (c === '\\') { return command(); }
+      i++;
+      if (c === '^') { return '^(' + group() + ')'; }
+      if (c === '_') { var sub = group(), sm = /^([A-Za-z0-9])([\s\S]*)$/.exec(sub); return sm ? sm[1] + sm[2] : sub.replace(/[^A-Za-z0-9]/g, ''); }
+      if (c === '{') { var r = seq('}'); i++; return '(' + r + ')'; }
+      return c;
+    }
+    function seq(end) {
+      var out = '';
+      while (i < s.length && s.charAt(i) !== end) { out += token(); }
+      return out;
+    }
+    return seq(null).replace(/\s+/g, '').replace(/\^\(circ\)|\^circ|degree/g, '°');
+  }
+  // LaTeX for a variable name, for the insert buttons (v0 -> v_{0}, omega -> \omega, dT -> \Delta T).
+  var VARTEX = { theta: '\\theta', phi: '\\phi', rho: '\\rho', omega: '\\omega', mu: '\\mu', lambda: '\\lambda', dT: '\\Delta T', an: 'a_n',
+                  eps0: '\\varepsilon_0', mu0: '\\mu_0', alpha: '\\alpha', tau: '\\tau', theta1: '\\theta_1', theta2: '\\theta_2' };
+  function varTex(name, units) {
+    if (units) { return '\\mathrm{' + name + '}'; }
+    if (VARTEX[name]) { return VARTEX[name]; }
+    var m = /^([A-Za-z])([A-Za-z0-9]+)$/.exec(name);
+    return m ? m[1] + '_{' + m[2] + '}' : name;
+  }
+
+  // Seeded sample points so a given answer always grades the same way.
+  function lcg(seed) { var s = seed >>> 0; return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+  var RANGES = { theta: [0.2, 1.3], theta1: [0.2, 1.3], theta2: [0.2, 1.3] };
+  function samplePoints(item) {
+    if (item._pts) { return item._pts; }
+    var key = parseExpr(item.key, item.vars);
+    if (key.error) { throw new Error('Bad key in ' + item.id + ': ' + key.error); }
+    var seed = 0; item.id.split('').forEach(function (c) { seed = seed * 31 + c.charCodeAt(0); });
+    var rng = lcg(seed), pts = [];
+    for (var n = 0; n < 200 && pts.length < 8; n++) {
+      var env = {};
+      item.vars.forEach(function (v) { var r = item.ranges[v] || RANGES[v] || [0.5, 3]; env[v] = r[0] + rng() * (r[1] - r[0]); });
+      if (item.type === 'unit') {
+        env.N = env.kg * env.m / (env.s * env.s); env.J = env.N * env.m; env.W = env.J / env.s; env.Pa = env.N / (env.m * env.m);
+        env.C = env.A * env.s; env.V = env.W / env.A; env.Hz = 1 / env.s;
+      }
+      var a = evalAst(key.ast, env);
+      if (isFinite(a) && Math.abs(a) > 1e-9) { pts.push({ env: env, a: a }); }
+    }
+    item._pts = pts; item._keyAst = key.ast;
+    return pts;
+  }
+
+  // ---------------------------------------------------------- slip patterns in wrong answers
+  var TAGS = {
+    sign: { name: 'Sign or direction', say: 'Pick which way is positive before you start, and keep track of minus signs when you rearrange.' },
+    tens: { name: 'Power of ten', say: 'Check unit prefixes (nC, µF, mH, mm, cm) and powers of ten when you type numbers into the calculator.' },
+    two: { name: 'Factor of 2', say: 'Watch the ½ in ½CV² and ½LI², the 2 in 2πr, and radius versus diameter.' },
+    square: { name: 'Squares and square roots', say: 'Check whether the formula has v² or r², and remember to take the square root at the end.' },
+    invert: { name: 'Upside-down fraction', say: 'When you rearrange, check which quantity ends up on top. A quick units check catches this.' },
+    'const': { name: 'Missing constant', say: 'Your answer had the right letters in the right places, but a number or constant (like 2, π or g) was off.' }
+  };
+  function close(x, y, tol) { return Math.abs(x - y) <= tol * Math.max(Math.abs(x), Math.abs(y)) + 1e-12; }
+  function diagnose(S, A, tol, kind) {
+    function all(f) { for (var j = 0; j < S.length; j++) { if (!f(S[j], A[j])) { return false; } } return S.length > 0; }
+    if (all(function (s, a) { return close(s, -a, tol); })) { return 'sign'; }
+    if (kind === 'num') {
+      var k = Math.log10(Math.abs(S[0] / A[0])), kr = Math.round(k);
+      if (S[0] / A[0] > 0 && kr !== 0 && Math.abs(k - kr) < 0.0045) { return 'tens'; }
+    }
+    if (all(function (s, a) { return close(s, 2 * a, tol) || close(s, a / 2, tol); })) { return 'two'; }
+    // Squaring or inverting a value near 1 changes nothing, so those points cannot tell; skip them.
+    var telling = A.filter(function (a) { return Math.abs(Math.abs(a) - 1) > 0.05; }).length;
+    var allTelling = function (f) { return telling > 0 && all(function (s, a) { return Math.abs(Math.abs(a) - 1) <= 0.05 || f(s, a); }); };
+    if (allTelling(function (s, a) { return close(s, a * a, tol) || close(s * s, a * a * a * a, tol) || close(s * s, Math.abs(a), tol); })) { return 'square'; }
+    if (allTelling(function (s, a) { return close(s, 1 / a, tol); })) { return 'invert'; }
+    if (kind === 'sym') {
+      var r0 = S[0] / A[0];
+      if (isFinite(r0) && all(function (s, a) { return close(s / a, r0, tol); })) { return 'const'; }
+    }
+    return null;
+  }
+
+  function gradeNum(item, raw, tol) {
+    tol = tol === undefined ? SETTINGS.tolerance : tol;
+    var r = readNumber(raw);
+    if (r.error) { return { status: 'invalid', message: r.error }; }
+    var ok = Math.abs(r.value - item.ans) <= tol * Math.abs(item.ans) + 1e-12;
+    return ok ? { status: 'correct', value: r.value } : { status: 'wrong', value: r.value, tag: diagnose([r.value], [item.ans], tol, 'num') };
+  }
+  function gradeSym(item, raw) {
+    var p = parseExpr(raw, item.vars);
+    if (p.error) { return { status: 'invalid', message: p.error }; }
+    var pts = samplePoints(item), S = [], A = [], ok = true;
+    pts.forEach(function (pt) {
+      var s = evalAst(p.ast, pt.env);
+      S.push(s); A.push(pt.a);
+      if (!isFinite(s) || !close(s, pt.a, 1e-6)) { ok = false; }
+    });
+    if (ok) { return { status: 'correct' }; }
+    var finite = S.every(function (s) { return isFinite(s); });
+    return { status: 'wrong', tag: finite ? diagnose(S, A, 1e-6, 'sym') : null };
+  }
+  function grade(item, raw) {
+    if (item.type === 'unit') { var g = gradeSym(item, raw); delete g.tag; return g; }
+    return item.type === 'sym' ? gradeSym(item, raw) : gradeNum(item, raw);
+  }
+  function fam(it) { return it.type === 'unit' ? 'num' : it.type; }
+
+  // ---------------------------------------------------------- engine
+  var STATUS = [
+    { key: 'l0', label: 'New', plan: 'Learn this topic from the start' },
+    { key: 'l1', label: 'Basics', plan: 'Learn the formulas, then work through examples' },
+    { key: 'l2', label: 'Solid', plan: 'Practise multi-step problems' },
+    { key: 'l3', label: 'Strong', plan: 'Quick review, then challenge problems' },
+    { key: 'l4', label: 'Mastered', plan: 'Skip: you already know this topic' }
+  ];
+  var BANDS = [
+    { max: 0.75, name: 'New to physics', say: 'Start at the beginning of the course and work through the topics in order.' },
+    { max: 1.75, name: 'Beginner', say: 'You know some of the main ideas but not yet the calculations. Work through worked examples in each topic.' },
+    { max: 2.5, name: 'Intermediate', say: 'You can do one-step problems. The next step is multi-step problems in each topic.' },
+    { max: 3.25, name: 'Advanced', say: 'You handle multi-step problems. Focus on the topics marked below and on challenge problems.' },
+    { max: 99, name: 'Very experienced', say: 'You solved the hardest questions in nearly every topic. Go straight to exam-style and challenge problems.' }
+  ];
+
+  function create(opts) {
+    opts = opts || {};
+    var random = opts.rng || Math.random;
+    var maxItems = opts.maxItems || SETTINGS.max_items;
+    var asked = [], pending = null, chIdx = 0;
+    var st = CHAPTERS.map(function (c) { return { n: c[0], title: c[1], rungs: {}, cur: null, phase: null, done: false, level: null, retried: {}, probing: false }; });
+
+    function startRung() {
+      var done = st.filter(function (c) { return c.done; });
+      if (!done.length) { return 1; }
+      var mean = done.reduce(function (a, c) { return a + c.level; }, 0) / done.length;
+      return Math.max(1, Math.min(3, Math.round(mean)));
+    }
+    function pick(ch, rung, forceType) {
+      var used = {};
+      asked.forEach(function (a) { used[a.id] = true; });
+      var type = forceType;
+      if (!type) {
+        if (rung === 1) { type = 'mc'; }
+        else {
+          var calc = asked.filter(function (a) { return a.type !== 'mc' && !a.probe; }).length;
+          type = calc % SETTINGS.sym_every === 1 ? 'sym' : 'num';
+          // At level 3, every other question is a theory multiple choice (five answers).
+          var r3 = asked.filter(function (a) { return a.rung === 3 && !a.probe; }).length;
+          if (rung === 3 && r3 % SETTINGS.theory_every === 0) { type = 'mc'; }
+        }
+      }
+      var of = function (t, fresh) { return ITEMS.filter(function (it) { return it.ch === ch && it.rung === rung && fam(it) === t && (!fresh || !used[it.id]); }); };
+      var pool = of(type, true);
+      if (!pool.length && type === 'sym') { pool = of('num', true); }
+      if (!pool.length && type === 'mc' && rung > 1) { pool = of('num', true); }
+      if (!pool.length) { pool = of(type === 'sym' || (type === 'mc' && rung > 1) ? 'num' : type, false); }
+      // Unit Calculations: exactly one type-the-units question per student, the rest are conversions.
+      var unitQs = pool.filter(function (it) { return it.type === 'unit'; });
+      if (unitQs.length && !asked.some(function (a) { return a.ch === ch && a.type === 'unit'; })) { pool = unitQs; }
+      else if (unitQs.length && pool.length > unitQs.length) { pool = pool.filter(function (it) { return it.type !== 'unit'; }); }
+      return pool[Math.floor(random() * pool.length)];
+    }
+    function next() {
+      if (pending) { return pending; }
+      if (asked.length >= maxItems) { return null; }
+      while (chIdx < st.length) {
+        var c = st[chIdx];
+        if (c.done) { chIdx++; continue; }
+        if (c.cur === null) { c.cur = startRung(); c.start = c.cur; c.phase = 'start'; }
+        pending = pick(c.n, c.cur, c.probing ? 'num' : null);
+        return pending;
+      }
+      return null;
+    }
+    function finishChapter(c, level) { c.level = level; c.done = true; chIdx++; }
+    function record(outcome, extra) {
+      if (!pending) { throw new Error('record() with no pending question'); }
+      extra = extra || {};
+      var item = pending, c = st[chIdx], r = c.cur;
+      var e = { id: item.id, ch: c.n, rung: r, type: item.type, outcome: outcome, probe: c.probing };
+      Object.keys(extra).forEach(function (k) { e[k] = extra[k]; });
+      asked.push(e);
+      pending = null;
+      // A missed letters question gets a numbers version of the same level before the rung counts as failed.
+      if (item.type === 'sym' && outcome !== 'correct') { c.probing = true; return; }
+      if (outcome === 'skip' && extra.timedOut && !c.retried[r]) { c.retried[r] = true; return; }
+      var wasProbe = c.probing; c.probing = false;
+      var pass = outcome === 'correct';
+      c.rungs[r] = pass ? (wasProbe ? 'numonly' : 'pass') : 'fail';
+      if (pass) {
+        if (c.phase === 'start') { for (var k = 1; k < r; k++) { if (!c.rungs[k]) { c.rungs[k] = 'assumed'; } } }
+        if (c.phase === 'down' || r === 4) { return finishChapter(c, r); }
+        c.cur = r + 1; c.phase = 'up'; return;
+      }
+      if (c.phase === 'up' || r === 1) { return finishChapter(c, r - 1); }
+      c.cur = r - 1; c.phase = 'down';
+    }
+    function summary() {
+      var tested = st.filter(function (c) { return c.done; });
+      var mean = tested.length ? tested.reduce(function (a, c) { return a + c.level; }, 0) / tested.length : 0;
+      var band = BANDS.filter(function (b) { return mean < b.max; })[0];
+      var symAsked = asked.filter(function (a) { return a.type === 'sym'; });
+      var counts = {};
+      asked.forEach(function (a) { if (a.tag) { counts[a.tag] = (counts[a.tag] || 0) + 1; } });
+      var tags = Object.keys(counts).map(function (k) { return { key: k, name: TAGS[k].name, say: TAGS[k].say, count: counts[k] }; })
+        .sort(function (x, y) { return y.count - x.count; });
+      var chapters = st.map(function (c) {
+        var s = c.done ? STATUS[c.level] : { key: 'nt', label: 'Not tested', plan: 'Not reached (question limit): learn this topic from the start' };
+        var rungs = [1, 2, 3, 4].map(function (k) { return c.rungs[k] || 'none'; });
+        var numOnly = rungs.indexOf('numonly') >= 0;
+        return { n: c.n, title: c.title, level: c.done ? c.level : null, key: s.key, label: s.label,
+                 plan: s.plan + (numOnly ? '. Also practise solving its formulas in letters before putting numbers in.' : ''),
+                 rungs: rungs, numOnly: numOnly };
+      });
+      return {
+        chapters: chapters, mean: mean, band: band, bandIndex: BANDS.indexOf(band), tested: tested.length, asked: asked.slice(),
+        finished: next() === null, tags: tags,
+        symbolic: { asked: symAsked.length, right: symAsked.filter(function (a) { return a.outcome === 'correct'; }).length,
+                    numOnly: chapters.filter(function (c) { return c.numOnly; }).map(function (c) { return c.n; }) }
+      };
+    }
+    return { next: next, record: record, summary: summary, count: function () { return asked.length; } };
+  }
+
+  // ---------------------------------------------------------- sealed results (scrambled, with a tamper check)
+  var SEAL = 'mX4#tQ9v!Lr2@Kp7$Wz5&Hc8*Nd3^Bf6';
+  function h53(str, seed) {
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function toB64(b) {
+    var s = '';
+    for (var i = 0; i < b.length; i += 3) {
+      var n = (b[i] << 16) | ((b[i + 1] || 0) << 8) | (b[i + 2] || 0);
+      s += B64[n >> 18 & 63] + B64[n >> 12 & 63] + (i + 1 < b.length ? B64[n >> 6 & 63] : '') + (i + 2 < b.length ? B64[n & 63] : '');
+    }
+    return s;
+  }
+  function fromB64(s) {
+    var out = [], buf = 0, bits = 0;
+    for (var i = 0; i < s.length; i++) {
+      var v = B64.indexOf(s.charAt(i));
+      if (v < 0) { throw new Error('bad'); }
+      buf = (buf << 6) | v; bits += 6;
+      if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 255); buf &= (1 << bits) - 1; }
+    }
+    return out;
+  }
+  function keystream(nonce) {
+    var s = (h53(SEAL + nonce, 1) % 4294967296) >>> 0 || 1;
+    return function () { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s >>> 24; };
+  }
+  function utf8Bytes(s) { var e = unescape(encodeURIComponent(s)), b = []; for (var i = 0; i < e.length; i++) { b.push(e.charCodeAt(i)); } return b; }
+  function bytesText(b) { var s = ''; for (var i = 0; i < b.length; i++) { s += String.fromCharCode(b[i]); } return decodeURIComponent(escape(s)); }
+  function sealBytes(tag, bytes, json, rng) {
+    var random = rng || Math.random, nonce = '', i;
+    for (i = 0; i < 10; i++) { nonce += B64[Math.floor(random() * 64)]; }
+    var ks = keystream(nonce), b = [];
+    for (i = 0; i < bytes.length; i++) { b.push(bytes[i] ^ ks()); }
+    return tag + '.' + nonce + '.' + toB64(b) + '.' + h53(SEAL + nonce + json, 7).toString(36) + '.' + h53(json + nonce + SEAL, 13).toString(36) + '.END';
+  }
+  function seal(json, rng) { return sealBytes('PHYS2', utf8Bytes(json), json, rng); }
+  // Compressed seal: the results are deflated by the browser first (about 60% shorter). Falls back to seal() on older browsers.
+  function canPack() {
+    return typeof CompressionStream === 'function' && typeof DecompressionStream === 'function' && typeof Response === 'function' && typeof Blob === 'function';
+  }
+  function pump(bytes, Stream) {
+    var stream = new Blob([new Uint8Array(bytes)]).stream().pipeThrough(new Stream('deflate-raw'));
+    return new Response(stream).arrayBuffer().then(function (ab) { return Array.prototype.slice.call(new Uint8Array(ab)); });
+  }
+  function sealPacked(json, rng) {
+    if (!canPack()) { return Promise.resolve(seal(json, rng)); }
+    return pump(utf8Bytes(json), CompressionStream).then(function (b) { return sealBytes('PHYS2Z', b, json, rng); });
+  }
+  function openSeal(raw) {
+    var flat = String(raw || '').replace(/\s+/g, '');
+    var m = /PHYS2(Z?)\.([A-Za-z0-9_-]{10})\.([A-Za-z0-9_-]+)\.([a-z0-9]+)\.([a-z0-9]+)\.END/.exec(flat) ||
+            /PHYS2(Z?)\.([A-Za-z0-9_-]{10})\.([A-Za-z0-9_-]+)\.([a-z0-9]+)\.([a-z0-9]+)/.exec(flat);
+    if (!m) { return null; }
+    var b = fromB64(m[3]), ks = keystream(m[2]), out = [];
+    for (var i = 0; i < b.length; i++) { out.push(b[i] ^ ks()); }
+    return { packed: m[1] === 'Z', nonce: m[2], bytes: out, m1: m[4], m2: m[5] };
+  }
+  function checked(o, json) {
+    var ok = h53(SEAL + o.nonce + json, 7).toString(36) === o.m1 && h53(json + o.nonce + SEAL, 13).toString(36) === o.m2;
+    return { found: true, json: json, ok: ok };
+  }
+  function unseal(raw) {
+    var o;
+    try { o = openSeal(raw); } catch (e) { return { found: true, json: null, ok: false }; }
+    if (!o) { return { found: false }; }
+    if (o.packed) { return { found: true, packed: true, json: null, ok: false }; }
+    try { return checked(o, bytesText(o.bytes)); } catch (e) { return { found: true, json: null, ok: false }; }
+  }
+  function unsealAsync(raw) {
+    var o;
+    try { o = openSeal(raw); } catch (e) { return Promise.resolve({ found: true, json: null, ok: false }); }
+    if (!o) { return Promise.resolve({ found: false }); }
+    if (!o.packed) { return Promise.resolve(unseal(raw)); }
+    if (!canPack()) { return Promise.resolve({ found: true, json: null, ok: false, oldBrowser: true }); }
+    return pump(o.bytes, DecompressionStream).then(function (b) { return checked(o, bytesText(b)); })
+      .then(null, function () { return { found: true, json: null, ok: false }; });
+  }
+  function browserOf(ua) {
+    ua = String(ua || '');
+    var tests = [[/Edg(?:e|A|iOS)?\/([\d.]+)/, 'Edge'], [/OPR\/([\d.]+)/, 'Opera'], [/SamsungBrowser\/([\d.]+)/, 'Samsung Internet'],
+                 [/CriOS\/([\d.]+)/, 'Chrome'], [/FxiOS\/([\d.]+)/, 'Firefox'], [/Firefox\/([\d.]+)/, 'Firefox'],
+                 [/Chrome\/([\d.]+)/, 'Chrome'], [/Version\/([\d.]+).*Safari/, 'Safari']];
+    var name = 'Unknown browser', ver = '', m;
+    for (var i = 0; i < tests.length; i++) { if ((m = tests[i][0].exec(ua))) { name = tests[i][1]; ver = m[1]; break; } }
+    var os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' :
+             /CrOS/.test(ua) ? 'ChromeOS' : /Mac OS X|Macintosh/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'unknown system';
+    return name + (ver ? ' ' + ver : '') + ' on ' + os;
+  }
+
+  var sealerTaken = false;
+  function takeSealer() { if (sealerTaken) { return null; } sealerTaken = true; return { seal: seal, sealPacked: sealPacked }; }
+
+  function makeId(ms, rng) {
+    var d = new Date(ms), L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', t = '', random = rng || Math.random;
+    for (var i = 0; i < 4; i++) { t += L[Math.floor(random() * L.length)]; }
+    function two(n) { return n < 10 ? '0' + n : String(n); }
+    return d.getUTCFullYear() + two(d.getUTCMonth() + 1) + two(d.getUTCDate()) + '-' + two(d.getUTCHours()) + two(d.getUTCMinutes()) + '-' + t;
+  }
+
+  return { CHAPTERS: CHAPTERS, ITEMS: ITEMS, SETTINGS: SETTINGS, STATUS: STATUS, BANDS: BANDS, TAGS: TAGS,
+           create: create, _sealer: takeSealer, unseal: unseal, unsealAsync: unsealAsync, browserOf: browserOf, readNumber: readNumber, gradeNum: gradeNum, gradeSym: gradeSym, grade: grade, fmt: fmt, makeId: makeId,
+           parseExpr: parseExpr, evalAst: evalAst, renderAst: renderAst, renderTex: renderTex, latexToPlain: latexToPlain, varTex: varTex, showVar: showVar, samplePoints: samplePoints, diagnose: diagnose };
+})();
+if (typeof module === 'object' && module.exports) { module.exports = PhysDiag; }
+</script>
+
+<script>
+/* The page the student sees: start screen, one question at a time, and the report. */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') { return; }
+  var P = PhysDiag, S = P.SETTINGS, app = document.getElementById('app'), SEALER = P._sealer();
+  var byId = {}; P.ITEMS.forEach(function (i) { byId[i.id] = i; });
+  var chTitle = {}; P.CHAPTERS.forEach(function (c) { chTitle[c[0]] = c[1]; });
+  var LIMIT = S.seconds_per_item;
+  var student = { name: '' }, engine = null, log = [], examStart = 0, examActive = false, cur = null;
+
+  function el(tag, attrs) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'class') { node.className = attrs[k]; }
+      else if (k === 'text') { node.textContent = attrs[k]; }
+      else if (k === 'html') { node.innerHTML = attrs[k]; }
+      else if (k.slice(0, 2) === 'on') { node.addEventListener(k.slice(2), attrs[k]); }
+      else { node.setAttribute(k, attrs[k]); }
+    });
+    function add(kid) {
+      if (kid === null || kid === undefined) { return; }
+      if (Array.isArray(kid)) { kid.forEach(add); return; }
+      node.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid);
+    }
+    for (var i = 2; i < arguments.length; i++) { add(arguments[i]); }
+    return node;
+  }
+  function clear(n) { while (n.firstChild) { n.removeChild(n.firstChild); } }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function clock(s) { return Math.floor(s / 60) + ':' + pad(s % 60); }
+  function chip(kind, label) { return el('span', { class: 'chip ' + kind, text: label }); }
+  function fmtDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+
+  var blurs = 0, lastBlur = 0;
+  window.addEventListener('blur', function () {
+    var now = Date.now();
+    if (!examActive || now - lastBlur < 1000) { return; }
+    lastBlur = now; blurs++;
+    if (cur && !cur.done && cur.ev) { cur.ev.blur++; cur.ev.awayStart = now; }
+  });
+  window.addEventListener('focus', function () {
+    if (cur && !cur.done && cur.ev && cur.ev.awayStart) { cur.ev.away += Date.now() - cur.ev.awayStart; cur.ev.awayStart = null; }
+  });
+  ['paste', 'drop'].forEach(function (evName) {
+    window.addEventListener(evName, function () { if (examActive && cur && !cur.done && cur.ev) { cur.ev.paste++; } }, true);
+  });
+
+  function preview(box, raw) {
+    clear(box);
+    var r = P.readNumber(raw);
+    if (r.error) { box.appendChild(el('span', { class: 'lead', text: r.error })); return; }
+    box.appendChild(el('span', { class: 'lead', text: 'We read your answer as:' }));
+    box.appendChild(el('span', { class: 'val', text: P.fmt(r.value) }));
+  }
+  // Typeset an expression with MathJax (SVG) when it has loaded; otherwise use the plain HTML rendering.
+  // Question text: plain words with $...$ LaTeX pieces typeset by MathJax (retries until MathJax has loaded).
+  function mjStyle() {
+    var mj = window.MathJax;
+    if (!mathNode.styled && mj && typeof mj.svgStylesheet === 'function') { document.head.appendChild(mj.svgStylesheet()); mathNode.styled = true; }
+  }
+  function texSpan(tex) {
+    var span = el('span', { class: 'mj-inline' });
+    function draw() {
+      var mj = window.MathJax;
+      if (!(mj && typeof mj.tex2svg === 'function')) { return false; }
+      try { mjStyle(); clear(span); span.appendChild(mj.tex2svg(tex, { display: false })); } catch (e) { span.textContent = tex; }
+      return true;
+    }
+    if (!draw()) {
+      span.textContent = tex;
+      var tries = 0, timer = setInterval(function () { if (draw() || ++tries > 60) { clearInterval(timer); } }, 200);
+    }
+    return span;
+  }
+  function rich(text) {
+    var out = el('span');
+    String(text).split(/(\$[^$]+\$)/).forEach(function (part) {
+      if (part.length > 2 && part.charAt(0) === '$' && part.charAt(part.length - 1) === '$') { out.appendChild(texSpan(part.slice(1, -1))); }
+      else if (part) { out.appendChild(document.createTextNode(part)); }
+    });
+    return out;
+  }
+  function mathNode(ast, units) {
+    var mj = window.MathJax;
+    if (mj && typeof mj.tex2svg === 'function') {
+      try {
+        if (!mathNode.styled && typeof mj.svgStylesheet === 'function') { document.head.appendChild(mj.svgStylesheet()); mathNode.styled = true; }
+        var span = el('span', { class: 'mj' });
+        span.appendChild(mj.tex2svg('\\displaystyle ' + P.renderTex(ast, units), { display: false }));
+        return span;
+      } catch (e) { /* fall through to HTML */ }
+    }
+    return el('span', { class: 'math' + (units ? ' units' : ''), html: P.renderAst(ast) });
+  }
+  function previewSym(box, raw, vars, units) {
+    clear(box);
+    var r = P.parseExpr(raw, vars);
+    if (r.error) { box.appendChild(el('span', { class: 'lead', text: r.error })); return; }
+    box.appendChild(el('span', { class: 'lead', text: 'We read your answer as:' }));
+    box.appendChild(mathNode(r.ast, units));
+  }
+  // MathLive visual math entry (falls back to a plain text box if the library did not load).
+  var HAS_ML = !!(window.customElements && window.customElements.get('math-field'));
+  if (HAS_ML && window.MathfieldElement) { try { window.MathfieldElement.soundsDirectory = null; } catch (e) { /* older MathLive */ } }
+  var OPTEX = { pi: '\\pi', 'sqrt()': '\\sqrt{#0}', e: 'e', 'ln()': '\\ln\\left(#0\\right)', '^2': '^2', '^3': '^3', '^': '^{#0}', '()': '\\left(#0\\right)', '/': '\\frac{#@}{#0}' };
+  var UA = navigator.userAgent || '';
+  var TOUCH = /iPhone|iPad|iPod|Android/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) ||
+              !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(pointer: fine)').matches);
+  function makeField(attrs) {
+    if (!HAS_ML || TOUCH) { return makeNumField(attrs); }
+    var mf = document.createElement('math-field');
+    if (attrs.id) { mf.id = attrs.id; }
+    if (attrs['aria-label']) { mf.setAttribute('aria-label', attrs['aria-label']); }
+    mf.className = 'mf';
+    try { mf.menuItems = []; } catch (e) { /* older MathLive */ }
+    ['paste', 'drop'].forEach(function (ev) { mf.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); }, true); });
+    var subPending = false;
+    mf.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) { subPending = false; return; }
+      if (e.key === '_') { e.preventDefault(); e.stopPropagation(); subPending = true; return; }
+      if (!subPending || e.key === 'Shift' || e.key === 'CapsLock') { return; }
+      subPending = false;
+      if (/^[A-Za-z0-9]$/.test(e.key)) {
+        e.preventDefault(); e.stopPropagation();
+        mf.insert('_{' + e.key + '}', { focus: true, scrollIntoView: true });
+        mf.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }, true);
+    return mf;
+  }
+  // Number answers use a plain text box: iPhones and iPads type into it reliably. The math editor is kept for formulas.
+  function makeNumField(attrs) {
+    var box = el('input', { type: 'text', id: attrs.id, 'aria-label': attrs['aria-label'], autocomplete: 'off', autocorrect: 'off',
+                            autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done' });
+    ['paste', 'drop'].forEach(function (ev) { box.addEventListener(ev, function (e) { e.preventDefault(); }, true); });
+    return box;
+  }
+  // Copy text without selecting anything on screen (used when the clipboard API is missing or refused).
+  function quietCopy(text) {
+    var t = document.createElement('textarea'), ok = false;
+    t.value = text; t.setAttribute('readonly', 'readonly');
+    t.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;font-size:16px;';
+    document.body.appendChild(t);
+    try { t.select(); t.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(t);
+    if (window.getSelection) { window.getSelection().removeAllRanges(); }
+    if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); }
+    return ok;
+  }
+  function fieldVal(x) { return x && x.tagName === 'MATH-FIELD' ? P.latexToPlain(x.value) : (x ? x.value : ''); }
+  function insertAt(input, text, back, tex) {
+    if (input.tagName === 'MATH-FIELD') {
+      input.insert(tex || (Object.prototype.hasOwnProperty.call(OPTEX, text) ? OPTEX[text] : text), { focus: true, scrollIntoView: true });
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+    var v = input.value;
+    var a = typeof input.selectionStart === 'number' ? input.selectionStart : v.length;
+    var b = typeof input.selectionEnd === 'number' ? input.selectionEnd : v.length;
+    input.value = v.slice(0, a) + text + v.slice(b);
+    var p = a + text.length - (back || 0);
+    input.focus(); input.setSelectionRange(p, p);
+    input.dispatchEvent(new Event('input'));
+  }
+  function symKeys(input, vars, units) {
+    var b = vars.map(function (v) {
+      return el('button', { type: 'button', title: 'Type ' + v, onclick: function () { insertAt(input, v + (units ? ' ' : ''), 0, units ? '\\mathrm{' + v + '}' : P.varTex(v)); } }, P.showVar(v));
+    });
+    var ops = units ? [['/', '/', 0], ['²', '^2', 0], ['³', '^3', 0], ['( )', '()', 1]]
+                    : [['√( )', 'sqrt()', 1], ['x²', '^2', 0], ['^', '^', 0], ['( )', '()', 1], ['π', 'pi', 0], ['ln( )', 'ln()', 1]];
+    return el('div', { class: 'keys', 'aria-label': 'Insert letters and symbols' }, b,
+      ops.map(function (o) { return el('button', { type: 'button', class: 'op', onclick: function () { insertAt(input, o[1], o[2]); } }, o[0]); }));
+  }
+  function typingHint(vars) {
+    var odd = vars.filter(function (v) { return P.showVar(v) !== v; });
+    var parts = odd.map(function (v) { return P.showVar(v) + ' as ' + v; });
+    return 'Answer with the letters on the buttons.' + (parts.length ? ' Type ' + parts.join(', ') + '.' : '');
+  }
+
+  // ------------------------------------------------------------ start screen
+  function showStart() {
+    clear(app);
+    var demoIn = makeNumField({ id: 'demo', 'aria-label': 'Practice number box' });
+    var demoOut = el('div', { class: 'preview', 'aria-live': 'polite' });
+    demoIn.addEventListener('input', function () { preview(demoOut, fieldVal(demoIn)); });
+    preview(demoOut, '');
+    var demoVars = ['m', 'g', 'h', 'v'];
+    var symIn = makeField({ id: 'demo-sym', 'aria-label': 'Practice formula box' });
+    var symOut = el('div', { class: 'preview', 'aria-live': 'polite' });
+    symIn.addEventListener('input', function () { previewSym(symOut, fieldVal(symIn), demoVars); });
+    previewSym(symOut, '', demoVars);
+    var nameIn = el('input', { type: 'text', id: 'name', autocomplete: 'off' });
+    var err = el('div', { class: 'msg err' });
+
+    app.appendChild(el('div', { class: 'card' },
+      el('h1', { text: S.title }),
+      el('ul', { class: 'rules' },
+        el('li', { text: 'Use pencil and paper, plus the same calculator and formula sheets you’ll have on your exam. No AI, internet or books.' }),
+        el('li', { text: 'You have 3 minutes per question.' }),
+        el('li', { text: 'If you are stuck, press "I don\'t know".' }),
+        el('li', { text: 'At the end, copy your results and send them to the email.' }))),
+    );
+    app.appendChild(el('div', { class: 'card' },
+      el('label', { for: 'demo', style: 'margin-top:0', text: 'Try typing numbers before the exam.' }),
+      el('div', { class: 'answer-row' }, demoIn, el('span', { class: 'unit', text: 'm/s' })),
+      demoOut,
+      el('label', { for: 'demo-sym', style: 'margin-top:22px', text: 'Try typing formulas before the exam.' }),
+      el('div', { class: 'answer-row' }, el('span', { class: 'unit lead-in' }, texSpan('v =')), symIn),
+      symKeys(symIn, demoVars),
+      symOut,
+      el('label', { for: 'name', style: 'margin-top:22px', text: 'Your name' }), nameIn, err,
+      el('div', { class: 'row', style: 'margin-top:12px' }, el('button', { class: 'primary', text: 'Begin the exam', onclick: function () {
+        var name = nameIn.value.trim();
+        if (!name) { err.textContent = 'Please enter your name.'; nameIn.focus(); return; }
+        student.name = name; begin();
+      } }))));
+  }
+
+  function begin() {
+    engine = P.create();
+    log = []; examStart = Date.now(); blurs = 0; examActive = true;
+    nextQuestion();
+  }
+  function nextQuestion() {
+    var item = engine.next();
+    if (!item) { examActive = false; showDone(); return; }
+    showQuestion(item, engine.count() + 1);
+  }
+
+  // ------------------------------------------------------------ question screen
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  function showQuestion(item, number) {
+    clear(app);
+    cur = { item: item, start: Date.now(), done: false, timer: null, choice: null };
+    cur.ev = { first: null, rej: 0, edits: 0, dels: 0, clears: 0, blur: 0, away: 0, awayStart: null, paste: 0, picks: [] };
+    function secs() { return Math.round((Date.now() - cur.start) / 1000); }
+    function touch() { if (cur.ev.first === null) { cur.ev.first = secs(); } }
+    var timerEl = el('span', { class: 'timer' });
+    var msg = el('div', { class: 'msg', 'aria-live': 'polite' });
+    function say(t, kind) { msg.className = 'msg' + (kind ? ' ' + kind : ''); msg.textContent = t || ''; }
+    var body, getTyped;
+
+    if (item.type === 'mc') {
+      var order = shuffle(item.opts.map(function (o, i) { return i; }));
+      var btns = [];
+      body = el('div', { class: 'opts', role: 'group', 'aria-label': 'Answer choices' }, order.map(function (idx, k) {
+        var b = el('button', { type: 'button', class: 'opt', 'aria-pressed': 'false', onclick: function () {
+          touch();
+          var last = cur.ev.picks[cur.ev.picks.length - 1];
+          if (!last || last[1] !== idx) { cur.ev.picks.push(['ABCDE'[k], idx, secs()]); }
+          cur.choice = idx; btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); say('');
+        } }, el('span', { class: 'key', text: 'ABCDE'[k] }), el('span', null, rich(item.opts[idx])));
+        btns.push(b); return b;
+      }));
+      getTyped = function () { return cur.choice === null ? '' : item.opts[cur.choice]; };
+    } else {
+      var isUnit = item.type === 'unit', isSym = item.type === 'sym' || isUnit;
+      var input = (isSym ? makeField : makeNumField)({ id: 'ans',
+        'aria-label': isSym ? 'Your answer for ' + item.lhs : 'Your answer' + (item.unit ? ' in ' + item.unit : '') });
+      var pv = el('div', { class: 'preview', 'aria-live': 'polite' });
+      var show = isSym ? function () { previewSym(pv, fieldVal(input), item.vars, isUnit); } : function () { preview(pv, fieldVal(input)); };
+      var prevVal = '';
+      input.addEventListener('input', function () {
+        say(''); show();
+        var v = fieldVal(input);
+        touch();
+        if (v.length < prevVal.length) { cur.ev.dels++; } else if (v !== prevVal) { cur.ev.edits++; }
+        if (!v.trim() && prevVal.trim()) { cur.ev.clears++; }
+        prevVal = v;
+      });
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+      ['paste', 'drop'].forEach(function (ev) { input.addEventListener(ev, function (e) { e.preventDefault(); say('Pasting is turned off. Please type your answer.', 'warn'); }); });
+      var row = isSym
+        ? el('div', { class: 'answer-row' }, el('span', { class: 'unit lead-in' }, texSpan(item.lhs + ' =')), input)
+        : el('div', { class: 'answer-row' }, input, item.unit ? el('span', { class: 'unit', text: item.unit }) : null);
+      var hint = isUnit ? 'Type the units, for example kg m/s^2. Letters next to each other are multiplied.' : (isSym ? typingHint(item.vars) : 'Give your answer to at least 3 significant figures.');
+      body = el('div', null, hint ? el('p', { class: 'hint', text: hint }) : null, row,
+        isSym ? symKeys(input, isUnit ? item.keys : item.vars, isUnit) : null, pv);
+      show();
+      getTyped = function () { return fieldVal(input).trim(); };
+      cur.input = input;
+    }
+
+    function submit() {
+      if (cur.done) { return; }
+      if (item.type === 'mc') {
+        if (cur.choice === null) { cur.ev.rej++; say('Choose an answer first, or press "I don\'t know".', 'err'); return; }
+        return finish(cur.choice === 0 ? 'correct' : 'wrong', getTyped(), {});
+      }
+      var res = P.grade(item, getTyped());
+      if (res.status === 'invalid') { cur.ev.rej++; say(res.message, 'err'); cur.input.focus(); return; }
+      finish(res.status, getTyped(), res.tag ? { tag: res.tag } : {});
+    }
+
+    app.appendChild(el('div', { class: 'card' },
+      el('div', { class: 'qhead' }, el('span', { class: 'where', text: 'Question ' + number + ' · ' + item.ch + '. ' + chTitle[item.ch] }), timerEl),
+      el('div', { class: 'prompt' }, el('p', null, rich(item.q))),
+      body, msg,
+      el('div', { class: 'row spread' },
+        el('button', { class: 'primary', text: 'Submit', onclick: submit }),
+        el('button', { class: 'quiet', text: "I don't know", onclick: function () { finish('skip', '', {}); } }))));
+    if (cur.input) { cur.input.focus(); }
+
+    var tick = function () {
+      var left = LIMIT - Math.floor((Date.now() - cur.start) / 1000);
+      timerEl.textContent = clock(Math.max(left, 0));
+      timerEl.className = 'timer' + (left <= 20 ? ' low' : '');
+      if (left <= 0 && !cur.done) {
+        var typed = getTyped();
+        var ok = item.type === 'mc' ? cur.choice === 0 : (typed && P.grade(item, typed).status === 'correct');
+        finish(ok ? 'correct' : 'skip', typed, { timedOut: true });
+      }
+    };
+    cur.timer = setInterval(tick, 250); tick();
+  }
+
+  function finish(outcome, value, extra) {
+    if (cur.done) { return; }
+    cur.done = true;
+    clearInterval(cur.timer);
+    var seconds = Math.round((Date.now() - cur.start) / 1000);
+    var rec = { id: cur.item.id, ch: cur.item.ch, rung: cur.item.rung, type: cur.item.type, answer: String(value || ''), outcome: outcome,
+                seconds: seconds, timedOut: !!extra.timedOut, tag: extra.tag || null };
+    var ev = cur.ev;
+    if (ev.awayStart) { ev.away += Date.now() - ev.awayStart; ev.awayStart = null; }
+    rec.choice = cur.item.type === 'mc' ? cur.choice : null;
+    rec.ev = [ev.first === null ? -1 : ev.first, ev.rej, ev.edits, ev.dels, ev.clears, ev.blur, Math.round(ev.away / 1000), ev.paste, ev.picks];
+    engine.record(outcome, { seconds: seconds, timedOut: rec.timedOut, tag: rec.tag });
+    log.push(rec);
+    nextQuestion();
+  }
+
+  // ------------------------------------------------------------ student end screen: just the results JSON
+  var RCODE = { pass: 'p', fail: 'f', assumed: 'a', numonly: 'n', none: '-' };
+  var RNAME = { p: 'pass', f: 'fail', a: 'assumed', n: 'numonly', '-': 'none' };
+  var OCODE = { correct: 'c', wrong: 'w', skip: 's' };
+
+  function resultData(sum) {
+    var tags = {};
+    sum.tags.forEach(function (t) { tags[t.key] = t.count; });
+    return {
+      exam: 'PHYS2-DIAG', version: 2, id: P.makeId(Date.now()), name: student.name,
+      br: P.browserOf(navigator.userAgent), ua: navigator.userAgent,
+      date: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
+      seconds: Math.round((Date.now() - examStart) / 1000), switches: blurs,
+      band: sum.band.name, avg: Math.round(sum.mean * 100) / 100,
+      topics: sum.chapters.map(function (c) { return [c.level, c.rungs.map(function (r) { return RCODE[r]; }).join('')]; }),
+      sym: [sum.symbolic.right, sum.symbolic.asked], tags: tags,
+      log: log.map(function (r) {
+        return [r.id, r.timedOut ? 't' : OCODE[r.outcome], r.seconds, r.type === 'mc' ? (r.choice === null ? '' : r.choice) : r.answer, r.tag || 0, r.ev];
+      })
+    };
+  }
+
+  function showDone() {
+    clear(app);
+    var data = JSON.stringify(resultData(engine.summary()));
+    app.appendChild(el('div', { class: 'card' }, el('p', { class: 'small', text: 'Preparing your results…' })));
+    SEALER.sealPacked(data).then(drawDone, function () { drawDone(SEALER.seal(data)); });
+  }
+  function drawDone(json) {
+    clear(app);
+    var e = encodeURIComponent;
+    var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + e(S.email_to) + '&su=' + e(S.subject_tag + ' ' + student.name) + '&body=' + e(json);
+    var box = el('textarea', { class: 'copybox sealed', readonly: 'readonly', tabindex: '-1', 'aria-label': 'Your results' });
+    box.value = json;
+    var copied = el('span', { class: 'small', 'aria-live': 'polite' });
+    var fallback = el('p', { class: 'small', hidden: 'hidden', 'aria-live': 'polite', text: 'Didn\'t work? Send it to ' + S.email_to });
+    app.appendChild(el('div', { class: 'card' },
+      el('p', { class: 'eyebrow', text: 'Finished' }),
+      el('h1', { text: 'Send your results' }),
+      el('p', null, 'Copy the text below and send it to Ken at ', el('a', { href: 'mailto:' + S.email_to, text: S.email_to }), ', or press Email Ken.'),
+      el('p', { class: 'msg warn', style: 'font-weight:600', text: 'Save these results yourself in case the email fails to send. Once this tab is closed, your results will be lost.' }),
+      box,
+      el('div', { class: 'row', style: 'margin-top:10px' },
+        el('button', { class: 'primary', text: 'Copy', onclick: function () {
+          var copyFallback = function () { copied.textContent = quietCopy(json) ? 'Copied.' : 'Copy did not work here. Use Download results or Email Ken.'; };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(json).then(function () { copied.textContent = 'Copied.'; }, copyFallback);
+          } else { copyFallback(); }
+        } }),
+        el('a', { class: 'btn', href: gmail, target: '_blank', rel: 'noopener', text: 'Email Ken', onclick: function () { fallback.hidden = false; } }),
+        el('button', { type: 'button', text: 'Download results', onclick: function () {
+          var blob = new Blob([json], { type: 'text/plain' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'Physics II Diagnostic Results ' + (student.name || 'Student').replace(/[^A-Za-z0-9 ]+/g, '').trim() + '.txt';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          copied.textContent = 'Downloaded.';
+        } }),
+        copied),
+      fallback));
+    window.scrollTo(0, 0);
+  }
+
+  showStart();
+})();
+</script>
+</body>
+</html>
